@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+type: software
+title: "Graviton Dynamics — companion files"
+message: "Cite the manuscript for the scientific results and include the Git revision for the companion files."
+authors:
+  - family-names: Vorel
+    given-names: Jan
+    email: jan.vorel@evolvion.com
+preferred-citation:
+  type: unpublished
+  title: "Graviton Relative Entropy and the Reconstruction of Gravitational Self-Interaction"
+  authors:
+    - family-names: Vorel
+      given-names: Jan
+  year: 2026
+  notes: "Paper I, 30 December 2026."

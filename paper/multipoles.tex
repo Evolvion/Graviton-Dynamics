@@ -1,0 +1,165 @@
+\sect{What a static multipole measures}\label{sec:static}
+
+The comparisons above use propagating waves. A static tidal
+field allows the angular scale to be varied at fixed radius
+and gives an exact constraint for each degree. We rotate the
+electric and magnetic data while the observer stays fixed.
+Take a real
+unit spherical harmonic $Y_{\ell m}$, $\ell\ge2$, and set
+\begin{equation}\label{eq:solid}
+ u=r^\ell Y_{\ell m},\quad T_{ij}=\partial_i\partial_j u,
+ \quad (E,B)=T(\cos\theta,\sin\theta).
+\end{equation}
+Only the field near the closed ball is prescribed. Since $u$ is
+harmonic, $T$ is trace free, divergence free and curl free.
+The free Bianchi equations preserve these static data throughout
+the diamond. To obtain a packet, use the third-order potentials
+of \cite[Secs.~2.2, 2.3 and 4]{Beig} for the two transverse
+traceless fields on the initial slice. Cut off the potentials
+outside a slightly larger ball and reapply the differential
+operator. This preserves the constraints and the data near
+$\overline B_R$. The compact extension need not be static outside.
+
+\begin{theorem}[Static response]\label{th:static}
+Assume the hypotheses of Theorem~\ref{th:couplings} and use ordinary
+area at fixed proper volume. With the coefficients of
+\eqref{eq:split} define
+\begin{equation}\label{eq:staticcoeff}
+ \begin{aligned}
+ A_\ell&=4(\ell-2)(\ell+2)(2\ell+1)(2\ell+3),\\
+ t_\ell&=(\ell-3)(2\ell-1)/R^2,\\
+ \widehat\beta_\ell&=\beta-4a-t_\ell b=2(V_0-t_\ell V_1),\\
+ x+\ii y&=A_\ell\widehat\beta_\ell/R^4,\qquad
+ s_\ell=1/[2(\ell+1)] .
+ \end{aligned}
+\end{equation}
+For the data \eqref{eq:solid} the exact ratio is
+\begin{equation}\label{eq:staticratio}
+ \boxed{\frac{D_R}{S_R}=1+\frac{\sin^2\theta}{\ell+1}
+                   +x\cos(2\theta)+y\sin(2\theta).}
+\end{equation}
+For $\kappa=0$ or $1$, the inequality $D_R\ge\kappa S_R$ for
+every $\theta$ at that degree is equivalent to the closed disk
+\begin{equation}\label{eq:disk}
+ (x-s_\ell)^2+y^2\le(1+s_\ell-\kappa)^2 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Applying Euler's identity to $u$ in \eqref{eq:modes} gives
+$(c,b)=\ell(\ell-1)r^\ell(\cos\theta,\sin\theta)$.
+Both time derivatives vanish. Thus $q=0$
+and $z\propto r^{\ell-1}$ in
+\eqref{eq:positive}--\eqref{eq:sharp}. Integrating
+\eqref{eq:fullS} gives
+\begin{equation}\label{eq:staticentropy}
+ \lp^2S_R=\frac{\ell(\ell-1)R^{2\ell+2}}{4(\ell+2)(2\ell+3)},
+ \quad \frac{\PP_R}{\lp^2 S_R}=\frac{\sin^2\theta}{\ell+1}.
+\end{equation}
+To evaluate the source set $H=T_{ij}T_{ij}$ and
+$P_\theta(c)=\operatorname{Re}(c\,e^{-2\ii\theta})$.
+Symmetry of the third derivatives gives
+$\partial_i(T_{ik}T_{kj})=\partial_j H/2$.
+Hence the double divergence of $(T^2)^\TF$ is $\Delta H/6$.
+Equations~\eqref{eq:euler} and \eqref{eq:waveQ} give the cubic
+term $2P_\theta(\beta)\Delta H$ in $M_{00}$.
+
+For a metric change $A$ the linear Hamiltonian constraint is
+$2DG_\eta[A]_{00}=\partial_i\partial_j A_{ij}-\Delta A_{ii}$.
+Write $B_{ij}^{\nabla}=\partial_i T_{kl}\partial_j T_{kl}$.
+Each $T_{kl}$ is harmonic, so $B^\nabla$ has trace
+$\Delta H/2$ and divergence $\partial_j\Delta H/4$.
+Equation~\eqref{eq:split} gives
+\[
+\begin{aligned}
+ A^{(2)}_{ij}={}&8P_\theta(a)H\delta_{ij}
+                    +8P_\theta(b) B_{ij}^{\nabla}\\
+       &+8P_\theta(\xi)
+           \big(4B_{ij}^{\nabla}-\tfrac12\delta_{ij}\Delta H\big).
+\end{aligned}
+\]
+The two terms multiplying $\xi$ cancel in the Hamiltonian
+constraint. Therefore
+\begin{equation}\label{eq:staticsource}
+ M_{00}=2P_\theta(\beta-4a)\Delta H-P_\theta(b)\Delta^2 H .
+\end{equation}
+The angular integral follows by applying $\Delta$ to
+$|\nabla u|^2$ and using $\int_{S^2}|\nabla u|^2\,\dO
+=\ell(2\ell+1)r^{2\ell-2}$. In particular,
+\[
+ \int_{S^2}H\,\dO
+  =\ell(\ell-1)(2\ell-1)(2\ell+1)r^{2\ell-4}.
+\]
+For $I_j=\int_{B_R}N\Delta^j H\,\dd^3x$, the radial Laplacian
+on $r^p$ gives $p(p+1)r^{p-2}$ and
+$\int_0^R Nr^p\,\dd r=R^{p+2}/[(p+1)(p+3)]$ for $p\ge0$.
+Consequently
+\[
+ I_1=2\ell(\ell-1)(\ell-2)(2\ell+1)R^{2\ell-2},
+ \qquad I_2=2t_\ell I_1 .
+\]
+Both vanish for constant $T$ at $\ell=2$. Substitution in
+\eqref{eq:master} proves \eqref{eq:staticratio}. As $2\theta$
+runs around the circle the minimum is
+$1+s_\ell-\sqrt{(x-s_\ell)^2+y^2}$, proving \eqref{eq:disk}.
+\end{proof}
+
+\partitle{Which coefficients can be separated?}
+Subtract the known Einstein contribution in \eqref{eq:staticratio}
+at $\theta=0,\pi/4$ to obtain $x,y$. The octupole has
+$A_3=1260$ and $t_3=0$. Together $\ell=3,4$ give
+\[
+ V_0=\widehat\beta_3/2,\qquad
+ V_1=R^2(\widehat\beta_3-\widehat\beta_4)/14 .
+\]
+Both $U_0$ and $U_1$ are invisible even to general static fields.
+Indeed locally a curl-free symmetric tensor is a Hessian by two
+applications of the Poincar\'e lemma, and the trace condition
+makes its potential harmonic. Polarize the divergence identities
+above between two harmonic Hessians. The same identities hold
+with $H$ replaced by their contraction. Applying them to the
+$EE$, $BB$ and $EB$ terms leaves only $\beta-4a$ and $b$.
+Once these are known, $Z_{-,0}$ and $Z_{-,\pi/2}$ at an
+oblique crossing determine $U_0,U_1$ by \eqref{eq:quadratures}.
+This gives a second eight-reading reconstruction, using four
+static preparations and four signed wave responses. For
+$d\le4$ only $Z_{-,0}$ is needed, giving six readings in all.
+
+\partitle{Parity at fixed degree}
+At $\ell=3$ with $\operatorname{Re}(\beta-4a)=0$, every nonzero
+$\operatorname{Im}(\beta-4a)$ violates the $\kappa=1$ disk.
+One can choose an arbitrarily small angle of the opposite sign,
+since the odd term is linear in $\theta$ while the magnetic
+cost starts at $\theta^2/4$. For $0<x<2s_\ell$ the disk
+allows $|y|\le\sqrt{x(2s_\ell-x)}$. Thus a weak odd correction
+can be hidden by an even one.
+In the pure odd case a sequence of angles tending to zero from
+both sides suffices. No fixed finite set suffices, in agreement
+with Proposition~\ref{prop:four}.
+
+At $\theta=\pm\pi/4$, testing both signs requires
+$|y|\le s_\ell$ for $\kappa=1$. With $a=b=0$ this gives
+$|\beta_{\rm o}|/R^4=O(\ell^{-5})$ as the degree increases.
+
+\partitle{Angular resolution and an effective theory}
+For $a=b=0$, the $\kappa=0$ disk implies
+\begin{equation}\label{eq:staticlimit}
+ |\beta|\le\frac{(1+2s_\ell)R^4}{A_\ell}\qquad(\ell\ge3).
+\end{equation}
+At $\ell=22$ the factor $A_{22}=4\,060\,800$ measures sensitivity
+per angular harmonic. Table~\ref{tab:finite} instead optimizes
+over a specified span of traveling waves. The two mode counts
+are inequivalent.
+
+Since $A_\ell\sim16\ell^4$, an angular truncation at a large
+degree $L$ yields the scale $R^4/(16L^4)$ in this model.
+If the static calculation remained valid up to
+$L/R\simeq\Lambda_{\rm EFT}$ with controlled errors, it would
+suggest the inverse fourth-power scaling associated with the
+cubic interaction in \cite[Sec.~3.5]{Camanho}. Here $\ell/R$
+estimates angular variation near the rim. It gives no bound on
+the Fourier support of a packet. In particular a nonzero smooth
+compact extension cannot be band limited. A physical cutoff
+bound would require quantitative control of admissible
+preparations and of the omitted operators. The numerical factor
+in \eqref{eq:staticlimit} belongs to this angular test alone.

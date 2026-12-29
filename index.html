@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graviton relative entropy · Interactive guide to Paper I</title>
+<style>
+:root{--ink:#122f40;--blue:#18445c;--green:#006f69;--hot:#b24122;--line:#c8d3d4;--sub:#475e69;--light:#eff5f3;--paper:#fbfaf6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header,footer{max-width:1130px;margin:auto;padding:0 40px}
+a{color:var(--green);text-underline-offset:4px}a:hover{color:var(--hot)}
+header,nav,.head,.line,.actions,.legend,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-top:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:12px;align-items:center;font:600 19px Georgia,serif}
+nav{gap:24px}nav a,.button,button{font-weight:600;font-size:14px;text-decoration:none}
+button,select,.button{font:inherit;font-weight:600;font-size:14px;line-height:1.3;color:var(--ink);padding:10px 15px;border:1px solid #aebfc2;border-radius:6px;cursor:pointer;background:#fff}
+button:hover,select:hover{border-color:var(--green);color:var(--green)}
+.button,button.primary{background:var(--ink);color:white;border-color:var(--ink)}
+.button:hover,button.primary:hover{background:var(--green);color:white}
+:focus-visible{outline:3px solid #c78224;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2,h3,.math{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+h1{font-size:clamp(35px,4.35vw,58px);letter-spacing:-.038em;line-height:1.04;max-width:950px;text-wrap:balance}
+h2{font-size:clamp(27px,3vw,37px);letter-spacing:-.025em;line-height:1.18}
+h3{font-size:22px;margin-bottom:8px}p{max-width:78ch}p+p{margin-top:11px}
+.hero{padding:46px 0 34px}
+.hero p:last-child{font-size:18px;color:var(--sub);margin-top:19px;max-width:78ch}
+.kicker{font-size:12px;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:var(--green);margin-bottom:13px}
+section{padding:33px 0 44px;border-top:1px solid #94aaaa;scroll-margin-top:12px}
+.head{margin-bottom:11px}.head a{font-size:14px}
+.lead{max-width:87ch;color:var(--sub)}
+.lab{margin-top:23px;background:white;display:grid;grid-template-columns: minmax(0,1.08fr) minmax(0,1fr);border-radius:11px;overflow:hidden;border:1px solid var(--line)}
+.figure,.controls{padding:25px 30px}
+.figure{display:flex;flex-direction:column;justify-content:center;align-items:stretch;background:var(--light);border-right:1px solid var(--line)}
+.figure svg{display:block;width:100%;max-height:335px;overflow:visible}
+.legend{font-size:13px;color:var(--sub);justify-content:center;gap:20px;margin-top:8px}
+.swatch{display:inline-block;width:11px;height:11px;background:#a9dcd3;border:1px solid var(--green);margin-right:6px;border-radius:50%}
+.point{background:var(--hot);border-color:var(--hot)}.dash{border-top:2px dashed var(--blue);display:inline-block;width:13px;vertical-align:middle;margin-right:6px}
+.line{font-size:14px;font-weight:550;margin-bottom:5px}
+output,.num,td{font-variant-numeric:tabular-nums}
+output{color:var(--green);font-weight:650}
+input[type=range]{width:100%;margin:6px 0 16px;accent-color:var(--green);cursor:pointer}
+select{max-width:100%;padding:6px 9px;font-weight:500}
+.group{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.group label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.actions{justify-content:start;gap:8px}
+.stats{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:16px;margin-top:20px}
+.stats span{display:block;font-size:13px;color:var(--sub)}
+.stats strong{font:normal 30px Georgia,serif;font-variant-numeric:tabular-nums}
+.result{font-size:14px;font-weight:550;margin-top:9px;color:var(--green)}
+.fail{color:var(--hot)}.math{font-size:20px;line-height:1.55}.notes{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:22px}
+.notes p,.note{font-size:15px;color:var(--sub)}.note{margin-top:14px}
+details{border-top:1px solid var(--line);margin-top:20px;padding-top:13px}
+summary{cursor:pointer;font-weight:600;color:var(--green);font-size:15px}
+details p{margin-top:13px;max-width:90ch}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:15px;white-space:nowrap;margin:18px 0 5px}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:10px 12px}
+th{font-size:13px;background:var(--light)}th:first-child,td:first-child{text-align:left}
+footer{padding-top:20px;padding-bottom:45px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+footer a{margin-right:10px}
+@media(max-width:780px){
+ main,header,footer{padding-left:20px;padding-right:20px}header{gap:18px}nav{gap:13px}
+ .kicker{font-size:11px;letter-spacing:.07em}.hero{padding:32px 0}.hero p:last-child{font-size:16px}
+ .lab,.notes{grid-template-columns:1fr}.notes{gap:16px}
+ .figure{border-right:none;border-bottom:1px solid var(--line)}.figure,.controls{padding:18px}
+ .legend{gap:9px;font-size:12px}.stats strong{font-size:26px}.figure svg{max-height:285px}
+ .head{gap:6px}.math{font-size:18px}
+}
+@media print{body{background:white}header,button,.actions,input{display:none}.lab{break-inside:avoid}section{break-before:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#d2eae4" stroke="#006f69"/><path d="M1 22H39M11 38L29 2" stroke="#12394b" stroke-width="2"/><circle cx="19" cy="22" r="3" fill="#bd4923"/></svg>Graviton dynamics</div>
+ <nav aria-label="Contents"><a href="#waves">Waves</a><a href="#static">Multipoles</a><a href="#table">Table I</a><a href="Graviton-Dynamics.pdf" class="button">Read PDF ↗</a></nav>
+</header>
+<main>
+ <div class="hero">
+  <p class="kicker">Paper I &nbsp; / &nbsp; Jan Vorel &nbsp; / &nbsp; 30 December 2026</p>
+  <h1>Graviton relative entropy and the reconstruction of gravitational self-interaction</h1>
+  <p>We assume Einstein’s linearized equation and ask what happens when two waves cross. Keep the observer and ball fixed. Compute the free relative entropy S, reverse one wave and measure the change in the area deficit D. Selecting the Einstein source by imposing S ≤ D requires that inequality as a separate input.</p>
+ </div>
+ <noscript>Enable JavaScript for the two experiments. The PDF and Table I are available without it.</noscript>
+ <section id="waves">
+  <div class="head"><h2>What changes when waves cross?</h2><a href="Graviton-Dynamics.pdf#page=6">Theorem 3 · p. 6 ↗</a></div>
+  <p class="lead">Add a traveling wave of signed amplitude s to a standing wave. In units of the magnetic cost P, the gap is s² + 2js, with j = I / P. Reversing the second wave isolates the signed response I.</p>
+  <div class="lab">
+   <div class="figure"><svg id="curve" role="img" viewBox="0 0 432 290" aria-label="Gap as a function of amplitude"></svg>
+    <div class="legend"><span><i class="dash"></i>Einstein</span><span><i class="swatch"></i>Candidate curve</span><span><i class="swatch point"></i>Selected s</span></div>
+   </div>
+   <div class="controls">
+    <label class="line" for="slope">Response j <output id="jv"></output></label><input type="range" id="slope" min="-.65" max=".65" step=".01" value="-.5">
+    <label class="line" for="amplitude">Amplitude s <output id="sv"></output></label><input type="range" id="amplitude" min="-1" max="1" step=".01" value=".5">
+    <div class="actions"><button id="flip" class="primary">Reverse wave</button><button id="einstein">Set j = 0</button></div>
+    <div class="stats"><div><span>Gap at s</span><strong id="gap"></strong></div><div><span>Gap at −s</span><strong id="reverse"></strong></div></div>
+    <p id="explain" aria-live="polite" class="result"></p>
+    <p class="note">The slope is linear in j. The largest violation has magnitude j², so it shrinks faster as the interaction weakens.</p>
+   </div>
+  </div>
+  <div class="notes">
+   <div><h3>Two signed responses</h3><p>At a right angle, preparing the second wave at two frequencies isolates the cubic Weyl couplings. The weights in <a href="Graviton-Dynamics.pdf#page=4">Eq. (14)</a> cancel the extra contribution of U₁. One frequency suffices if U₁ vanishes.</p></div>
+   <div><h3>Eight signed responses</h3><p>At 60° eight readings recover the quadratic source through eight total derivatives. The smallest to largest singular value ratio is 0.0108. With at most four derivatives per metric factor, six readings suffice and the ratio is 0.0271. Both maps have rank four at 90°.</p></div>
+  </div>
+  <details><summary>Why a fifth inequality is needed</summary>
+   <p>Each fixed test asks whether one preparation satisfies S ≤ D. Four tests suffice for the even sector with at most four derivatives per metric factor. Counting eight derivatives in total also admits a term with five on one factor and three on the other.</p>
+   <p>For one correction in this larger class the normalized gaps are 3, 1, 21 and 7. All four tests pass. A <a href="Graviton-Dynamics.pdf#page=8">fifth preparation</a> at the same frequency and angle has a gap equal to the negative sum of the first four unscaled gaps divided by √2. All five can pass together only if the even correction vanishes. Weak odd corrections can evade every test on a fixed finite list.</p>
+  </details>
+ </section>
+ <section id="static">
+  <div class="head"><h2>Which couplings pass every polarization test?</h2><a href="Graviton-Dynamics.pdf#page=9">Theorem 7 · p. 9 ↗</a></div>
+  <p class="lead">Keep the observer at rest. Change the prepared static multipole by rotating its electric and magnetic parts through the duality angle θ. A point inside the shaded disk, including its boundary, passes the selected inequality for every angle.</p>
+  <div class="lab">
+   <div class="figure">
+    <svg id="disk" viewBox="0 0 432 320" role="img" aria-label="Allowed disk and scaled couplings"></svg>
+    <div class="legend"><span><i class="swatch"></i>Allowed</span><span><i class="swatch point"></i>Couplings</span><span><i class="dash"></i>Direction of 2θ</span></div>
+   </div>
+   <div class="controls">
+    <div class="group">
+     <label>Angular degree ℓ<select id="degree"><option value="3">3 · Octupole</option><option value="4">4 · Hexadecapole</option><option>8</option><option>12</option><option>22</option></select></label>
+     <label>Test for every θ<select id="bound"><option value="1">D ≥ S</option><option value="0">D ≥ 0</option></select></label>
+    </div>
+    <label class="line" for="x">Even response x <output id="xv"></output></label><input id="x" type="range" min="-.4" max=".4" step=".001" value="0">
+    <label class="line" for="y">Odd response y <output id="yv"></output></label><input id="y" type="range" min="-.4" max=".4" step=".001" value=".08">
+    <label class="line" for="angle">Duality angle θ <output id="av"></output></label><input id="angle" type="range" min="-90" max="90" step=".01" value="0">
+    <div class="actions"><button id="minimize" class="primary">Find minimum</button><button id="reset">Reset</button></div>
+    <div class="stats"><div><span>D<sub>R</sub> / S<sub>R</sub> at θ</span><strong id="ratio"></strong></div><div><span>Minimum over θ</span><strong id="minimum"></strong></div></div>
+    <p id="verdict" aria-live="polite" class="result"></p>
+   </div>
+  </div>
+  <div class="notes">
+   <div><h3>Why a small rotation works</h3><p>Start with x = 0 and y = 0.08. The purely electric test at θ = 0 passes. Select <b>Find minimum</b> to see a violation. Now set x to 0.125 at ℓ = 3. The same odd response can pass every duality angle.</p></div>
+   <div><h3>What the axes mean</h3><p id="scale"></p><p>The sliders hold the scaled responses fixed when you change degree. A fixed physical coupling would generally move on this plot.</p></div>
+  </div>
+  <details><summary>Derive the disk and separate the static coefficients</summary>
+   <p class="math">D<sub>R</sub> / S<sub>R</sub> = 1 + sin²θ / (ℓ + 1) + x cos 2θ + y sin 2θ</p>
+   <p>Write s = 1 / [2(ℓ + 1)]. The minimum is 1 + s − √((x − s)² + y²). Testing a lower ratio κ places the center at (s, 0) and gives the disk radius 1 + s − κ. The dashed vector shows the direction used in the projection of (x − s, y).</p>
+   <p class="math">x + i y = 2A<sub>ℓ</sub>(V₀ − t<sub>ℓ</sub>V₁) / R⁴</p>
+   <p>A<sub>ℓ</sub> = 4(ℓ − 2)(ℓ + 2)(2ℓ + 1)(2ℓ + 3) and t<sub>ℓ</sub> = (ℓ − 3)(2ℓ − 1) / R². At degree three the V₁ term vanishes. Degree four then separates V₁. Static measurements leave both U₀ and U₁ free.</p>
+   <p>The local angular scale ℓ/R does not bound the Fourier support of a compact preparation. The inverse fourth-power estimate in <a href="Graviton-Dynamics.pdf#page=10">Eq. (47)</a> requires independent control of higher derivatives before it can have a physical cutoff interpretation.</p>
+  </details>
+ </section>
+ <section id="table">
+  <div class="head"><h2>How much can a finite band reveal?</h2><a href="Graviton-Dynamics.pdf#page=18">Table I · p. 18 ↗</a></div>
+  <p class="lead">For two axes 60° apart, the last two columns give the onset magnitudes for negative area deficit. A violation occurs for g &gt; g₊ or g &lt; −g₋, where g = β<sub>e</sub> / R⁴.</p>
+  <div class="scroll"><table><thead><tr><th>Frequencies</th><th>Modes ≤</th><th>c<sub>n</sub></th><th>4 / (3c<sub>n</sub>)</th><th>g₊</th><th>g₋</th></tr></thead>
+  <tbody>
+   <tr><td>1</td><td>4</td><td>4,632.85</td><td>2.88 × 10⁻⁴</td><td>2.1585 × 10⁻⁴</td><td>2.5125 × 10⁻⁴</td></tr>
+   <tr><td>2</td><td>8</td><td>94,149.29</td><td>1.42 × 10⁻⁵</td><td>1.0621 × 10⁻⁵</td><td>1.1507 × 10⁻⁵</td></tr>
+   <tr><td>3</td><td>12</td><td>615,253.58</td><td>2.17 × 10⁻⁶</td><td>1.6253 × 10⁻⁶</td><td>1.7227 × 10⁻⁶</td></tr>
+   <tr><td>4</td><td>16</td><td>3,121,664.46</td><td>4.28 × 10⁻⁷</td><td>3.2034 × 10⁻⁷</td><td>3.3237 × 10⁻⁷</td></tr>
+  </tbody></table></div>
+  <p class="note">The frequency set uses ωR = 1 for one frequency and equally spaced values from 0.9 to 1.1 otherwise. These traveling modes and a single static angular harmonic are different preparations. <a href="verify.py">Run the calculation</a> at both reported precisions with <code>python3 -B verify.py</code>.</p>
+ </section>
+ <section id="scope">
+  <div class="head"><h2>Which quantity is unknown?</h2><a href="README.md">Scope of the two papers ↗</a></div>
+  <div class="notes">
+   <div><h3>Paper I · Dynamics</h3><p>Change the waves in one ball. The known fields give the free relative entropy. The signed response of the area and entropy gap measures the quadratic gravitational source.</p></div>
+   <div><h3>Paper II · Reconstruction</h3><p>Assume Einstein vacuum and keep one wave fixed. Areas seen by different observers can reveal its relative entropy. Using that inference here would assume the law under test.</p></div>
+  </div>
+ </section>
+</main>
+<footer><span>Jan Vorel · Paper I</span><div><a href="README.md">Reproduction notes</a><a href="lean/GravitonDynamics.lean">Lean proofs</a><a href="CITATION.bib">Cite</a></div></footer>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const value = id => Number(el(id).value);
+const show = (id, text) => { el(id).textContent = text; };
+const fmt = (v, n=3) => (Math.abs(v)<0.5*10**(-n)?0:v).toFixed(n).replace('-','−');
+const line = (x,y,X,Y,color='#93aaa9',dash='',width=1) =>
+ '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const dot = (x,y,r,fill) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="white" stroke-width="1.5"/>';
+const textAt = (x,y,label,align='middle') => '<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="#294957" font-size="14">'+label+'</text>';
+const green='#006f69', blue='#18445c', hot='#b24122';
+function staticPlot(){
+ const l=value('degree'), x=value('x'), y=value('y'), k=value('bound'), a=value('angle');
+ const s=1/(2*(l+1)), r=1+s-k, d=Math.hypot(x-s,y), t=a*Math.PI/90;
+ const ratio=1+s+(x-s)*Math.cos(t)+y*Math.sin(t), min=1+s-d;
+ const A=4*(l-2)*(l+2)*(2*l+1)*(2*l+3);
+ show('xv',fmt(x));show('yv',fmt(y));show('av',fmt(a,2)+'°');
+ show('ratio',fmt(ratio,5));show('minimum',fmt(min,5));
+ const pass=d<=r+1e-12;
+ show('verdict',pass?'Every angle passes.':ratio<k-1e-12?'This angle violates the bound.':'This angle passes. Another angle violates the bound.');
+ el('verdict').classList.toggle('fail',!pass);
+ show('scale','At ℓ = '+l+', the amplification is '+A.toLocaleString('en-US')+'. The two coordinates are the real and imaginary parts of the effective coupling multiplied by this factor and divided by R⁴.');
+ const scale=Math.min(129/Math.max(r,Math.abs(y)),177/Math.max(r,Math.abs(x-s)));
+ const cx=216,cy=158, zx=cx-s*scale, R=scale*r, px=zx+x*scale,py=cy-y*scale;
+ let svg='<circle cx="216" cy="158" r="'+R+'" fill="#b9e2d9" stroke="'+green+'" stroke-width="2"/>';
+ svg+=line(14,cy,416,cy)+line(zx,10,zx,297)+textAt(419,177,'x')+textAt(zx-10,15,'y')+textAt(zx-10,176,'0');
+ svg+=line(cx,cy,px,py,hot,'',1.8);
+ const tx=cx+R*Math.cos(t),ty=cy-R*Math.sin(t);
+ svg+=line(cx,cy,tx,ty,blue,'5 4',2)+dot(tx,ty,4,blue)+dot(cx,cy,4,blue)+dot(px,py,6.5,hot);
+ svg+=textAt(cx,317,'Center ('+fmt(s)+', 0)   ·   Radius '+fmt(r));
+ el('disk').innerHTML=svg;
+ el('disk').setAttribute('aria-label','Disk with center '+fmt(s)+', 0 and radius '+fmt(r)+'. Couplings '+fmt(x)+', '+fmt(y)+'. '+el('verdict').textContent);
+}
+function waves(){
+ const j=value('slope'), s=value('amplitude'), g=t=>t*t+2*j*t, X=t=>216+187*t,Y=t=>220-85*t;
+ const path=f=>Array.from({length:201},(_,i)=>{const a=i/100-1;return (i?'L':'M')+X(a)+' '+Y(f(a))}).join(' ');
+ let svg=line(16,220,416,220)+line(216,18,216,269)+textAt(423,225,'s')+textAt(204,18,'G/P','end');
+ for(const a of [-1,-.5,.5,1])svg+=line(X(a),216,X(a),224)+textAt(X(a),242,fmt(a,1));
+ for(const y of [0,1,2])svg+=textAt(205,Y(y)+4,y,'end');
+ svg+='<path d="'+path(t=>t*t)+'" stroke="'+blue+'" stroke-width="2" fill="none" stroke-dasharray="6 4"/>';
+ svg+='<path d="'+path(g)+'" stroke="'+green+'" stroke-width="3" fill="none"/>';
+ svg+=line(X(s),220,X(s),Y(g(s)),hot,'3 3',1.6)+dot(X(s),Y(g(s)),6.5,hot);
+ el('curve').innerHTML=svg;
+ show('jv',fmt(j,2));show('sv',fmt(s,2));show('gap',fmt(g(s),4));show('reverse',fmt(g(-s),4));
+ show('explain','Minimum '+fmt(-j*j,4)+' at s = '+fmt(-j,2)+'.');
+ el('curve').setAttribute('aria-label','Gap at s is '+fmt(g(s),4)+'. '+el('explain').textContent);
+}
+for (const id of ['degree','x','y','angle']) el(id).addEventListener('input',staticPlot);
+el('bound').onchange=()=>{
+ for(const id of ['x','y']){el(id).min=value('bound')?-.4:-1.6;el(id).max=value('bound') ? 0.4 : 1.6;}
+ staticPlot();
+};
+el('minimize').onclick=()=>{
+ const dx=1/(2*(value('degree')+1))-value('x'),y=value('y');
+ el('angle').value=dx===0&&y===0?0:Math.atan2(-y,dx)*90/Math.PI;
+ staticPlot();
+};
+el('reset').onclick=()=>{
+ el('degree').value='3';el('bound').value='1';el('x').value=0;el('y').value=.08;el('angle').value=0;
+ el('bound').onchange();
+};
+for (const id of ['slope','amplitude'])el(id).oninput=waves;
+el('flip').onclick=()=>{el('amplitude').value=-value('amplitude');waves()};
+el('einstein').onclick=()=>{el('slope').value=0;waves()};
+staticPlot();waves();
+</script>
+</body>
+</html>

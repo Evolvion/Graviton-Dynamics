@@ -1,0 +1,2455 @@
+\documentclass[aps,prd,reprint,10pt,amsmath,amssymb,superscriptaddress,
+  longbibliography,nofootinbib,floatfix]{revtex4-2}
+\newcommand{\fulltitle}{Graviton Relative Entropy and the Reconstruction of Gravitational Self-Interaction}
+\newcommand{\subjectline}{Paper I. Determining the quadratic gravitational source from controlled incident waves}
+\usepackage{amsthm,xcolor}
+\definecolor{ink}{HTML}{154E61}
+\definecolor{slate}{HTML}{475F6E}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdfauthor={Jan Vorel},pdftitle={\fulltitle},pdfsubject={\subjectline}}
+\usepackage[open,numbered,openlevel=0]{bookmark}
+\urlstyle{same}
+\DeclareFontFamily{OT1}{cmss}{}
+\DeclareFontShape{OT1}{cmss}{m}{n}{<->cmss10}{}
+\DeclareFontFamily{TU}{upmono}{}
+\DeclareFontShape{TU}{upmono}{m}{n}{<->"[lmmono10-regular]:"}{}
+\renewcommand{\ttdefault}{upmono}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<-10>cmbx10<10-12>cmbx10<12->cmbx12}{}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<->msbm10}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GN}{G_{\rm N}}
+\newcommand{\lp}{\ell_{\rm P}}
+\newcommand{\Lie}{\mathcal L}
+
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sect}[1]{\section{#1}}
+\newcommand{\partitle}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\eul}{\varepsilon}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\kk}{\mathsf K}
+\newcommand{\dr}{\mathsf d}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dO}{\dd\Omega}
+
+
+\begin{document}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\makeatletter\def\p@subsection{}\makeatother
+\title{\fulltitle}
+\author{Jan Vorel}
+\email{jan.vorel@evolvion.com}
+\noaffiliation
+\date{30 December 2026}
+\begin{abstract}
+How can waves with identical linear dynamics reveal different
+gravitational interactions? We assume the linearized Einstein
+equation about four-dimensional Minkowski space and consider
+local covariant metric equations admitting perturbative extensions.
+In one ball we compute the free coherent relative entropy $S_R$
+and measure the stationary area deficit $D_R$ at fixed proper
+volume. Reversing one wave isolates the mixed response of
+$D_R-S_R$. Through eight total derivatives in the quadratic
+correction, eight signed responses at one oblique crossing recover
+the full source on free waves in a specified metric. Two
+right-angle responses with a superposition of two frequencies
+isolate the cubic Weyl couplings. Neither reconstruction assumes
+$S_R\le D_R$. Imposing this inequality as an independent input
+for both signs of arbitrarily small admixtures in the oblique
+pairs selects the Einstein source. Five fixed inequality tests
+are necessary and sufficient to detect every nonzero parity-even
+correction. With at most four derivatives per metric factor the
+counts fall to six signed responses and four fixed tests.
+Weak odd corrections can evade any finite list of fixed tests.
+Replacing area by Wald entropy at fixed generalized volume
+selects the corresponding curvature-cubic source.
+\end{abstract}
+\maketitle
+\bookmarksetup{startatroot}
+
+\sect{What can one crossing tell us?}\label{sec:intro}
+
+Two theories can agree on how a gravitational wave travels and
+disagree on what happens when two waves cross. In Paper~I
+we keep the observer and ball fixed. The incoming
+tidal fields are known. The unknown is the quadratic source in
+the metric equation. We vary the polarizations and the angle of
+incidence to separate the interaction from the choice of metric.
+
+Let $B_R$ be the ball at $t=0$ in Minkowski space and $\mathcal O_R$
+its causal development. For $g_\lambda=\eta+\lambda h+\lambda^2h_2+\cdots$
+compare
+\begin{equation}\label{eq:quantities}
+ S_R=[\lambda^2]\,S_{\mathcal A(\mathcal O_R)}
+            (\omega_{\lambda h}\Vert\omega_0),\qquad
+ D_R=[\lambda^2]\,\frac{4\pi R^2-A_\lambda}{4\GN\hbar}.
+\end{equation}
+Here $[\lambda^2]f=f''(0)/2$. The coherent wave and vacuum are
+compared on the same flat-space algebra of linearized Weyl
+observables. The rim of area $A_\lambda$ and its filling make
+area stationary at fixed proper volume $4\pi R^3/3$. In vacuum
+Einstein gravity,
+\begin{equation}\label{eq:bounds}
+ S_R\ \leq\ D_R\ \leq\ \tfrac43 S_R .
+\end{equation}
+Prepare a circular standing wave and add a traveling wave of
+signed relative amplitude $s$. Reversing $s$ isolates the
+interference term. In Einstein gravity the gap in Figure~\ref{fig:cross} is
+even in $s$. A nonzero slope makes the gap negative on one
+side of the origin.
+
+% Standalone vector figure. Coordinates in big points, with TeX labels.
+% The two quadratic graphs use X = 292 + 84s and Y = 35 + 60y.
+\begin{figure*}[t]\centering
+\setlength{\unitlength}{1bp}\small
+\begin{picture}(470,137)
+\put(0,0){\special{pdf:literal
+q 1 J 1 j
+0.943 0.969 0.974 rg 0.47 0.61 0.67 RG 0.8 w
+147 66 m 147 94.167 124.167 117 96 117 c
+67.833 117 45 94.167 45 66 c 45 37.833 67.833 15 96 15 c
+124.167 15 147 37.833 147 66 c h B
+0.075 0.208 0.282 RG 0.075 0.208 0.282 rg 1.65 w
+15 66 m 177 66 l S 10 66 m 19 69.5 l 19 62.5 l h f
+182 66 m 173 69.5 l 173 62.5 l h f
+0 0.408 0.384 RG 0 0.408 0.384 rg
+62.5 7.976 m 128 121.426 l S
+130.5 125.756 m 123 119.5 l 129 116 l h f
+0.30 0.43 0.50 RG 0.8 w 116 66 m 116 73.145 112.188 79.748 106 83.321 c S
+0.77 0.82 0.85 RG 0.5 w 201 8 m 201 127 l S
+0.99 0.873 0.784 rg 292 35 m 320 15 348 15 376 35 c h f
+0.36 0.46 0.50 RG 0.36 0.46 0.50 rg 0.65 w
+216 35 m 453 35 l S 292 7 m 292 118 l S
+456 35 m 450 37.3 l 450 32.7 l h f
+292 121 m 289.7 115 l 294.3 115 l h f
+376 32 m 376 38 l S
+0.075 0.208 0.282 RG 1.65 w
+229 68.75 m 282.2 11.75 335.4 26.95 388.6 114.35 c S
+0.70 0.273 0.13 RG 1.75 w [4 2.8] 0 d
+229 113.75 m 299 -11.25 369 -11.25 439 113.75 c S
+Q}}
+\put(21,77){\makebox(0,0){\color{ink}$-\mathbf p$}}
+\put(172,77){\makebox(0,0){\color{ink}$+\mathbf p$}}
+\put(144,120){\makebox(0,0){\color{sea}$\mathbf q$}}
+\put(126,81){\makebox(0,0){$60^\circ$}}
+\put(292,130){\makebox(0,0){\color{slate}$D_R-S_R$}}
+\put(462,35){\makebox(0,0){$s$}}
+\put(284,25){\makebox(0,0){$0$}}
+\put(376,24){\makebox(0,0){$1$}}
+\put(363,106){\makebox(0,0){\color{ink}$s^2$}}
+\put(442,79){\makebox(0,0){\color[rgb]{0.63,0.22,0.10}$s^2-s$}}
+\end{picture}
+\caption{
+The standing wave contains both $\pm\mathbf p$. Reversing the
+amplitude $s$ of the traveling wave leaves its direction $\mathbf q$
+fixed. In units of the quadratic coefficient, the Einstein gap
+is $s^2$. A linear term tilts the curve. Shading marks a violation
+of the lower bound in the example $s^2-s$.
+\label{fig:cross}}
+\end{figure*}
+
+\partitle{What is held fixed}
+The metric whose area and volume enter \eqref{eq:quantities}
+is part of the hypothesis. A local change of metric that starts
+at second order leaves the incoming tidal fields unchanged.
+It can change the area assigned to those fields. This separates
+two questions about the nonlinear response.
+
+\begin{itemize}
+ \setlength{\itemsep}{2pt}
+ \item \emph{Which interaction survives a change of metric?}
+ Two right-angle responses isolate the cubic Weyl coefficients
+ (Theorem~\ref{th:couplings}). For an action these are the
+ corrections to the on-shell three-graviton vertex. A second
+ frequency removes a contribution from the choice of metric.
+ \item \emph{Which source governs the specified metric?}
+ Eight responses at $60^\circ$ recover all eight real
+ coefficients through eight total derivatives
+ (Theorem~\ref{th:converse}). Six of the coefficients can shift
+ under a change of metric. A homogeneous solution can still
+ be added to $h_2$.
+\end{itemize}
+
+\partitle{The quantum input}
+A coherent displacement changes the mean tidal field while
+preserving the covariance and the entropy of each fixed set
+of free canonical modes \cite[Sec.~VI]{Jacobson},
+\cite{Varadarajan}. The Araki relative entropy detects the
+shift. It is the vacuum modular energy quadratic form on the
+displacement (Appendix~\ref{sec:quantum}). We take the free
+graviton action as given and use its Newton constant in
+$\lp^2=\GN\hbar$.
+
+We compute $S_R$ for each preparation from the free theory.
+Inferring it from area by imposing the vacuum Einstein equation
+would assume the law under test. Paper~II \cite{Reconstruction} takes
+that law as given and asks which observers can recover $S_R$
+for one unknown wave.
+
+\partitle{Reconstruction and selection}
+We assume Einstein's linearized equation throughout. The
+signed responses determine the quadratic source even if the
+lower bound fails. To select a source without measuring those
+responses, we take $S_R\le D_R$ on the tested waves as a
+second, independent physical input. Its microscopic justification
+remains open. Section~\ref{sec:parity}
+identifies exactly what fixed tests of this postulate can detect.
+For arbitrary finite sums in an open frequency band on two axes,
+even the geometric condition $D_R\ge0$ selects the Einstein
+source (Section~\ref{sec:range}). That statement needs no
+quantum premise. For a different family of data,
+Section~\ref{sec:static} gives exact constraints at a single angular
+degree and explains why even all static tests leave a degeneracy.
+
+\partitle{Prior work and scope}
+Houg obtained the vacuum identity behind \eqref{eq:bounds}
+for each multipole and a spectrum implying the upper constant
+\cite[Eqs.~(1), (3)]{Houg4}. We retain the second-order Einstein
+tensor in the geometric comparison. Its contribution to the
+interference term gives the converse. Section~\ref{sec:matched}
+shows how changing the entropy and the volume changes that
+converse.
+
+The small-ball area depends on the shape of the rim \cite{JSS}
+and the definition of the diamond \cite{Wang}. Jensen, Sorce
+and Speranza discuss the gravitational constraint and how to
+fix a general region \cite[Secs.~3.2--3.3]{Jensen}. Chakraborty,
+Das and Mahato study flux between null boundary cuts
+\cite[Sec.~IV]{CDM}. Hollands and Ishibashi relate relative
+entropy to black-hole area and radiation \cite{HI}. Dorau and Much
+use coherent scalar fields on horizons \cite{Dorau}.
+
+In AdS/CFT, Banerjee et al.~\cite{BBKSS} used the
+Ryu--Takayanagi formula for balls to test the bulk metric
+at second order in a constant boundary stress tensor.
+Positivity of boundary relative entropy allowed a range of
+coefficients. Imposing the bulk null energy condition for all
+such perturbations singled out the Einstein values. Banerjee,
+Kaviraj and Sinha \cite{BKS} extended the entropy analysis to
+slowly varying stress tensors. Other holographic arguments use
+second-order entanglement data to fix bulk Einstein and
+higher-curvature equations \cite{Faulkner,Haehl}.
+
+Here the graviton and the ball live in the same four dimensions.
+For a fixed incoming wave, the quadratic source affects only
+$D_R$, so positivity of $S_R$ cannot constrain it. In
+Theorem~\ref{th:converse} the circular standing wave has $D_R=S_R$
+for every candidate. Imposing the independent bound $D_R\ge S_R$
+for both signs of a small admixture therefore forces the mixed
+response to vanish.
+
+\sect{The stationary ball and the measured response}\label{sec:setup}
+
+Use signature $(-+++)$, $c=1$,
+$R^a{}_{bcd}=\partial_c\Gamma^a_{db}-\partial_d\Gamma^a_{cb}+\cdots$
+and $\eul_{0123}=+1$ in an oriented orthonormal frame. Let $G$
+denote the Einstein tensor. The field $h$ solves $DG_\eta[h]=0$
+on a neighborhood of the closed diamond. We use smooth wave
+packets, also allowing local data with a smooth packet extension.
+Define
+\begin{equation}\label{eq:EB}
+ E_{ij}=C^{(1)}_{0i0j},\quad B_{ij}=({}^\star C^{(1)})_{0i0j},
+ \quad Q_{ab}=[\lambda^2]G_{ab}(g_\lambda).
+\end{equation}
+Here $C^{(1)}$ is the Weyl tensor linear in $h$ and the dual
+acts on its first index pair. The electric and magnetic tidal
+tensors are symmetric, trace free and divergence free.
+
+\subsection{Stationarity fixes three geometric choices}
+
+Vary the spacelike filling $\Sigma$ and its boundary, starting at
+$B_R$. We require stationarity of area at fixed proper volume
+through first order in $\lambda$. At the flat ball the Lagrange
+multiplier in $A-\mu V$ is $\mu=2/R$. Denote by $U$ the future
+unit normal to $\Sigma$, by $n$ the spatial outward normal to its
+rim, by $\kk_{ij}$ the second fundamental form of $\Sigma$
+(with sign $\Lie_U g/2$ on tangents) and by $H$ the spatial mean
+curvature of the rim, positive on a round sphere.
+
+An interior normal variation of the filling varies its volume by
+the integral of the displacement times $\tr\kk$. Moving the rim
+along $n$ varies the area and volume with densities $H$ and $1$.
+Moving it along $U$ varies area with density $\tr_{\partial\Sigma}\kk$
+and has no volume boundary term. The three resulting conditions are
+\begin{equation}\label{eq:stationarity}
+\begin{aligned}
+ &\tr\kk=0\ \text{in }\Sigma,\qquad \kk_{nn}=0\ \text{on }\partial\Sigma,\\
+ &H=\text{constant on }\partial\Sigma\ \text{through first order}.
+\end{aligned}
+\end{equation}
+The second condition uses the first. This stationary point is
+a saddle (Appendix~\ref{sec:saddle}). We fix translations and
+boosts by specifying the central event and rest frame. The rim
+can move. Fixing both tips of the diamond would be a different
+prescription.
+
+We need only the linearized embedding. To see the time freedom,
+write $K=[\lambda]\kk$. On the flat slice a normal displacement
+$\lambda\tau$ adds $\partial_i\partial_j\tau$ to $K$. Solve the
+Poisson equation for $\tr K=0$. The linear momentum constraint
+then gives $\partial^i K_{ij}=0$. A harmonic addition
+$\tau=(r/R)^\ell a_{\ell m}Y_{\ell m}$ shifts $K_{nn}(R)$ by
+$\ell(\ell-1)a_{\ell m}Y_{\ell m}/R^2$. This fixes all modes
+$\ell\geq2$. The lower modes of $K_{nn}$ vanish by regularity
+and the transverse traceless constraints (Appendix~\ref{sec:quantum}).
+The affine freedom does not change $K$. Appendix~\ref{sec:area} solves
+the spatial equation. The second displacement affects $A_\lambda$
+only via the volume constraint, by flat-space stationarity. We
+make no assumption of an exact family of constant-mean-curvature
+surfaces about a prescribed center.
+
+\subsection{The comparison identity}
+
+\begin{theorem}[Finite-radius comparison]\label{th:forward}
+Let $\mathcal A(\mathcal O_R)$ be the algebra generated by the
+linearized Weyl tensor smeared inside $\mathcal O_R$. Under
+\eqref{eq:stationarity}, set $N=(R^2-r^2)/(2R)$. Then
+\begin{equation}\label{eq:master}
+\begin{aligned}
+ \lp^2(D_R-S_R)&=\frac14\int_{B_R} N Q_{00}\,\dd^3x+\PP_R[h],\\
+ 0&\leq\PP_R[h]\leq \tfrac13\lp^2 S_R .
+\end{aligned}
+\end{equation}
+In the initial ball $\PP_R=0$ exactly when $B=0$, and
+$3\PP_R=\lp^2 S_R$ exactly when $E=0$ and $B$ is spatially
+constant. If $Q=0$, both constants in \eqref{eq:bounds} are sharp.
+\end{theorem}
+
+Only the integral containing $Q$ involves $h_2$. The positive
+form $\PP_R$ depends on the initial magnetic field alone.
+Choosing one incident wave with $B=0$ makes its interference
+with every other wave vanish in $\PP_R$. The mixed term in the
+gap then probes $Q_{00}$ directly. Appendices~\ref{sec:quantum}--\ref{sec:gap}
+derive this identity at every radius.
+
+\partitle{The small-ball limit}
+For smooth data centered at the origin the leading angular
+fields are $r^2 X_{ij}(0)n^in^j$ with $\ell=2$, for $X=E,B$.
+Writing $|X|^2=X_{ij}X_{ij}$ at the center, one finds
+\begin{equation}\label{eq:small}
+\begin{aligned}
+ \lp^2 S_R&=\frac{\pi R^6}{420}(|E|^2+|B|^2)+O(R^8),\\
+ \lp^2 D_R&=\frac{\pi R^6}{420}(|E|^2+\tfrac43|B|^2)+O(R^8)
+ \quad(Q=0).
+\end{aligned}
+\end{equation}
+Indeed, in \eqref{eq:fullS} the angular integral of $X_{nn}^2$
+is $8\pi |X|^2/15$ and the leading radial integral is
+$\int_0^R(10Nr^4+r^6/R)\,\dd r=3R^6/7$.
+Odd cross terms vanish by angular parity. The $z$ term in
+\eqref{eq:positive} supplies the extra magnetic contribution.
+The leading entropy is proportional to the Bel--Robinson
+superenergy density seen by this observer. The stationary area
+weights the magnetic field more heavily.
+This use of the superenergy differs from a rank-two source
+in a field equation \cite{Alonso}.
+
+The corrected prescription for a rim of constant mean
+curvature \cite[Eqs.~(70), (75)]{JSS} gives the same coefficient
+of $D_R$. Equations \eqref{eq:rim}
+and \eqref{eq:shape} give a leading spatial displacement
+$R^3 E_{nn}/12$. Omitting it gives
+$\lp^2D_R^{\rm geo}=\pi R^6(|E|^2+6|B|^2)/1890+O(R^8)$.
+For pure electric data this geodesic choice gives only $2/9$
+of the leading relative entropy.
+
+\subsection{The candidate equations and the observable}\label{sec:laws}
+
+Let $F$ be a smooth local diffeomorphism-covariant symmetric
+two-tensor of the metric, of finite differential order $d$,
+allowing a fixed orientation. Assume
+\begin{equation}\label{eq:law}
+ F(\eta)=0,\qquad DF_\eta=DG_\eta
+ \quad\text{on all metric variations}.
+\end{equation}
+We also require every free packet and finite superposition to admit
+a local extension $F(g_\lambda)=O(\lambda^3)$. This holds for identically
+conserved $F$ (Appendix~\ref{app:packets}). The hypotheses permit
+higher derivatives than in the consistency analysis of
+\cite{Boulanger}. Equality in \eqref{eq:law} is required on
+all variations, even those off shell. For example, adding
+$\mathcal R^2$ or $C_{abcd}C^{abcd}$ to the Einstein
+Lagrangian changes the linearized operator in the specified
+metric. These theories are outside the class even though
+they retain the massless graviton solutions
+\cite[Sec.~2.3]{Salvio}.
+
+Let $M[h,h]=-\tfrac12D^2(F-G)_\eta[h,h]$ and use polarization
+to define the bilinear $M$. The candidate equation gives
+\begin{equation}\label{eq:residual}
+ Q=DG_\eta[h_2]+\tfrac12D^2G_\eta[h,h]=M[h,h].
+\end{equation}
+This removes $h_2$ from the right side.
+
+\partitle{Counting derivatives}
+Let $n$ bound the total number of derivatives in each term
+of $M$. A product $\partial^i h\,\partial^j h$ counts as $i+j$,
+including two derivatives for each linearized curvature. Our
+main class takes $n=8$. This bound concerns only the quadratic
+correction. We also give the counts for the smaller class $d\le4$, where the differential
+order $d$ bounds each of $i,j$ separately. For example, both
+$(4,4)$ and $(5,3)$ have total degree eight, but only the
+first survives the separate bound. In either class we recover
+the source only on solutions of the free equation.
+
+By \eqref{eq:law},
+$F-G$ and its first derivative vanish at flat space. Naturality
+under a diffeomorphism starting at the identity then gives
+$M[h+\Lie_\xi\eta,h+\Lie_\xi\eta]=M[h,h]$. Thus $M$ kills
+linearized gauge fields in either slot. It is Poincar\'e covariant
+under the connected group. The contracted Bianchi identity for
+$G$ gives $\partial^a M_{ab}=0$ on free solutions, since the
+lower coefficients vanish as fields.
+
+For two real free waves $e,v$ and a fixed candidate equation set
+$\mathcal G[h]=\lp^2(D_R-S_R)[h]$. Define the signed response
+\begin{equation}\label{eq:reading}
+ \boxed{\displaystyle
+ \mathcal I_R(e,v)=\frac{\mathcal G[e+s v]-\mathcal G[e-s v]}{4s}}
+ \qquad (s\ne0).
+\end{equation}
+The response is independent of $s$ by quadraticity. Each reading
+uses two preparations with opposite signs of the second wave.
+Equation~\eqref{eq:fullS} gives $S_R$ from the incident tidal
+fields. We count real coefficients. Estimating them can require
+repeated measurements.
+In particular, when $B[e]=0$ on the initial ball,
+$\PP_R[e,v]=0$ and
+\begin{equation}\label{eq:mixzero}
+ \mathcal I_R(e,v)=\tfrac14\int_{B_R}N M_{00}[e,v]\,\dd^3x .
+\end{equation}
+Subtracting the known free entropy isolates a component of
+the source from the part of the area odd under $v\mapsto-v$.
+
+\sect{Two measurements of the cubic interaction}\label{sec:cross}
+
+A metric redefinition $g\mapsto g+A(g)$ with
+$A(\eta)=DA_\eta=0$ changes the second-order field by
+$A^{(2)}[h]=[\lambda^2]A(\eta+\lambda h)$. By \eqref{eq:residual}
+it shifts the source by $DG_\eta[A^{(2)}]$.
+We first ask which part of $M$ survives all such local
+redefinitions.
+
+We use the following normalization of the two cubic Weyl
+invariants \cite[Sec.~3.2]{Camanho}, \cite[Sec.~2]{Cano},
+\begin{equation}\label{eq:weylcubics}
+\begin{aligned}
+ f_\beta&=\beta_{\rm e}\tr(C^3)+\beta_{\rm o}\tr(C^2\,{}^\star C),\\
+ \tr(C^3)&=C_{ab}{}^{cd} C_{cd}{}^{ef} C_{ef}{}^{ab}.
+\end{aligned}
+\end{equation}
+The dual acts on the first pair of the last Weyl tensor.
+Write $\beta=\beta_{\rm e}+\ii\beta_{\rm o}$, with each
+coupling of dimension length to the fourth power.
+Let $M_\beta$ denote the correction $M$ for the action
+with Lagrangian $(\mathcal R+f_\beta)/(16\pi\GN)$,
+where $\mathcal R$ is the scalar curvature.
+
+For $r\in\mathbb C$ put $C[r]=(\operatorname{Re}r) C+
+(\operatorname{Im}r)\,{}^\star C$ and define
+\[
+ T_{ab}[r]=\nabla_{(a} C\cdot\nabla_{b)}C[r],\qquad
+ T[r]=g^{ab}T_{ab}[r].
+\]
+The dot contracts all four Weyl indices. Consider standing waves
+with $Z=\omega z+\pi/4$, $U=\nu x+\pi/4$ and nonzero components
+up to symmetry
+\begin{equation}\label{eq:cross}
+\begin{aligned}
+ u_{xy}&=\cos(\omega t)\cos Z,\\
+ (v_\nu)_{yz}&=\cos(\nu t)\cos U,\\
+ (w_\nu)_{zz}&=-(w_\nu)_{yy}=\sin(\nu t)\sin U .
+\end{aligned}
+\end{equation}
+At $t=0$, $u$ has only $E_{xy}=\omega^2\cos Z/2$, $v_\nu$ only
+$E_{yz}=\nu^2\cos U/2$, and $w_\nu$ only $B_{yz}=\nu^2\cos U/2$.
+The sign follows from $B=-\curl K$ with $K=[\lambda]\kk$.
+
+\begin{theorem}[Right-angle reconstruction]\label{th:couplings}
+Assume Section~\ref{sec:laws} with $n\le8$. On free waves
+the correction $M$ has a unique decomposition
+\begin{equation}\label{eq:split}
+\begin{aligned}
+ M&=M_\beta+DG_\eta[A^{(2)}],\\
+ A_{ab}&=g_{ab}\, C\cdot C[a]+T_{ab}[b]\\
+       &\quad+4T_{ab}[\xi]-g_{ab}T[\xi].
+\end{aligned}
+\end{equation}
+Uniqueness refers to the four complex coefficients
+$\beta,a,b,\xi$ in this basis. The pair of real couplings
+in $\beta$ is invariant under local metric redefinitions
+starting at quadratic order.
+
+Take $\omega R=1$, and for $f=v,w$ form
+\begin{equation}\label{eq:tones}
+\begin{aligned}
+ \mathcal K_\nu&=\tfrac34\omega^3\nu^3
+                    \widehat N(\sqrt{\omega^2+\nu^2}),\\
+ f_*&=\tfrac13\big(5f_\omega-
+                 2(\mathcal K_\omega/\mathcal K_{2\omega})f_{2\omega}\big),
+\end{aligned}
+\end{equation}
+where $\widehat N$ is the radial transform in \eqref{eq:filter}.
+For ordinary area the two signed responses give
+\begin{equation}\label{eq:two}
+ \boxed{\displaystyle\beta=\frac{2}{\mathcal K_\omega}
+  \left[\mathcal I_R(u,v_*)+\ii\mathcal I_R(u,w_*)\right].}
+\end{equation}
+If $d\le4$ then $\xi=0$ and one can replace $v_*,w_*$ by
+$v_\omega,w_\omega$. Either formula extends to any $\omega>0$
+for which its required weights are nonzero. Two real linear
+responses are minimal in either class.
+\end{theorem}
+
+Each $f_*$ is prepared as a single known superposition before
+taking the signed difference. To see why the second frequency
+matters we first identify the full set of coefficients.
+
+\subsection{The source on two waves}\label{sec:symbol}
+
+For a propagation direction $\mathbf n$ and a transverse unit
+vector $\mathbf y$, our circular polarization convention is
+\begin{equation}\label{eq:circ}
+ T_\chi(\mathbf n)=\tfrac12
+    (\mathbf y\times\mathbf n+\ii\chi\mathbf y)^{\otimes 2},
+ \qquad \chi=\pm1 .
+\end{equation}
+On plane waves of signed nonzero null momenta $p,q$, write
+$M_{ab}=\exp(\ii(p+q)\cdot x)\,m_{ab}$. The symbol is polynomial
+in the momenta before choosing polarization frames. Conservation
+gives
+\begin{equation}\label{eq:conserve}
+ (p+q)^a m_{ab}=0 .
+\end{equation}
+The symbol vanishes for proportional momenta and for opposite
+helicities on distinct null lines. Here helicity is labeled
+relative to $\mathbf p/p^0$, also for negative $p^0$.
+For equal helicities the output is invariant under rotations
+fixing both momenta. Set
+\[
+\begin{aligned}
+ &K=p+q,\qquad J=p-q,\qquad z=p\cdot q,\\
+ &H_{ab}=\eta_{ab}-\frac{p_a q_b+q_a p_b}{z}.
+\end{aligned}
+\]
+For $z\ne0$, $H$ projects onto the two-plane normal to $p,q$.
+The orthogonal complement of $K$ is that plane plus the line
+of $J$. Thus \eqref{eq:conserve} allows just two tensor
+structures, $J_aJ_b$ and $H_{ab}$.
+
+Let $\mathcal W=C(p)\cdot C(q)$ contract the linearized Weyl
+amplitudes without conjugation. With \eqref{eq:circ} we have
+$E(p)=(p^0)^2T_\chi/2$ and $B(p)=\ii\chi E(p)$, so
+$\mathcal W=16 E(p):E(q)\ne0$ for equal helicities on distinct
+null lines. Dividing by $\mathcal W$ removes both polarization
+normalizations. The result is a pair of polynomials,
+\begin{align}
+ m_{ab}(p,q)&=\mathcal W
+ \left[U_\chi(z)J_aJ_b+V_\chi(z)\,zH_{ab}\right],
+ \label{eq:polynomial}\\
+ \deg U_\chi&\le\min(d-4,m),\quad
+ \deg V_\chi\le\min(d-3,m),\nonumber\\
+ m&=\lfloor(n-6)/2\rfloor .\nonumber
+\end{align}
+A negative degree means zero. Reality gives
+$U_-=\overline{U_+}$ and $V_-=\overline{V_+}$ on the real axis.
+Appendix~\ref{app:symbol} proves these assertions, including the
+degree count and the realization of every permitted pair.
+Appendix~\ref{app:packets} explains why the plane-wave symbol
+determines the answer on all free data. For $n\le8$ write
+\begin{equation}\label{eq:coeff}
+ U_+(z)=U_0+U_1z,\qquad V_+(z)=V_0+V_1z .
+\end{equation}
+The $U_1$ term contains $\mathcal W z\,p_a p_b$ of degrees
+$(5,3)$ in $p,q$. The $V_1$ term has degrees $(4,4)$.
+Thus $d\le4$ removes exactly $U_1$ from the free symbol.
+
+\subsection{Which coefficients survive a change of metric?}
+
+\partitle{The six metric coefficients}
+Suppress the exponential with momentum $K$. Write
+$L_{ab}=p_aq_b+q_ap_b$ and $\Theta_{ab}=K^2\eta_{ab}-K_aK_b
+=2zH_{ab}-J_aJ_b$. The linearized Einstein tensor gives
+\[
+ DG_\eta[\eta\,\mathcal W]=-\mathcal W\Theta,\qquad
+ DG_\eta[L\,\mathcal W]=-\mathcal W z^2 H .
+\]
+Indeed $K^aL_{ab}=zK_b$ and $L^a{}_a=2z$. At positive
+helicity the polarized symbols of $T_{ab}[r]$ and $T[r]$
+are $-rL_{ab}\mathcal W/2$ and $-rz\mathcal W$ respectively.
+Dualizing one Weyl tensor multiplies $\mathcal W$ by $\ii$.
+Thus the metric shift in \eqref{eq:split} gives
+\begin{equation}\label{eq:shift}
+ \delta U_+(z)=a+\xi z,\qquad
+ \delta V_+(z)=-2a+bz/2 .
+\end{equation}
+The trace subtraction in the $\xi$ term cancels its contribution
+to $V_1$.
+
+\partitle{The two cubic coefficients}
+For any algebraic scalar $f$ homogeneous of degree three in
+curvature, including its coupling, define
+\begin{equation}\label{eq:cubic}
+\begin{aligned}
+ &I_f=\frac1{16\pi\GN}\int(\mathcal R+f)\,\eul,\\
+ &P^{abcd}=\frac{\partial f}{\partial R_{abcd}},\qquad
+ X_{ij}=[\lambda^2]P_{0i0j}.
+\end{aligned}
+\end{equation}
+The derivative has the curvature symmetries and excludes the
+overall action prefactor. Write $G+H_f$ for the Euler tensor
+normalized by its Einstein term. Only the double divergence
+of $P$ contributes to $H_f$ at this order
+\cite[Eq.~(30)]{Padma}. With our index order,
+\begin{equation}\label{eq:euler}
+ [\lambda^2](H_f)_{ab}
+   =2\partial^c\partial^d[\lambda^2]P_{acbd},
+ \quad [\lambda^2](H_f)_{00}=2\partial_i\partial_jX_{ij}.
+\end{equation}
+These terms arise by varying one of three linearized curvatures
+and integrating its two derivatives by parts. Varying the metric
+contractions or the volume form costs an extra power of the wave.
+Thus $M_\beta=-[\lambda^2]H_{f_\beta}$.
+For the two unit couplings in \eqref{eq:weylcubics}, using
+matrix products on spatial indices, \eqref{eq:cubic} gives
+\begin{equation}\label{eq:waveQ}
+ X_{\rm e}=-6(E^2-B^2)^\TF,\qquad
+ X_{\rm o}=-6(EB+BE)^\TF .
+\end{equation}
+Indeed, contracting the Weyl tensors gives
+$-16\tr(E^3-3EB^2)$ and $-16\tr(3E^2B-B^3)$, respectively.
+The dual sends $(E,B)$ to $(B,-E)$. Variation with respect to
+$E$ gives $8X$ since the contraction of electric Weyl tensors
+is eight times the spatial contraction.
+
+For a Weyl cubic both $P$ and $M_\beta$ are trace free.
+The symbol of $M_\beta$ has total degree six. Taking the trace in
+\eqref{eq:polynomial} gives $2z\mathcal W(V_\chi-U_\chi)$, so
+$U_\chi=V_\chi$ are constant. To fix the factor use the
+positive-helicity waves along the $z$ and $x$ axes with
+$\mathbf y$ along $y$ and both energies $\omega$. Then
+$\mathcal W=\omega^4$, $J_0=0$ and $zH_{00}=-\omega^2$.
+The polarized $X_{\rm e}$ in \eqref{eq:waveQ} gives
+$2K^iK^j(X_{\rm e})_{ij}=-\omega^6/2$ and
+$X_{\rm o}=\ii X_{\rm e}$. Hence the Weyl representative has
+$U_+=V_+=\beta/2$. Combining this with \eqref{eq:shift}
+proves \eqref{eq:split} with
+\begin{equation}\label{eq:beta}
+\begin{gathered}
+ \boxed{\displaystyle\beta=\tfrac23(2U_0+V_0)},\\
+ a=U_0-\beta/2,\qquad b=2V_1,\qquad \xi=U_1 .
+\end{gathered}
+\end{equation}
+
+\partitle{The on-shell vertex}
+To see invariance under any local quadratic metric change,
+put the third leg on shell and contract with a transverse
+traceless polarization $\varepsilon^a\varepsilon^b$,
+$\varepsilon^2=\varepsilon\cdot K=K^2=0$. The linearized
+Einstein operator annihilates this polarization and is formally
+self-adjoint. Hence every $DG_\eta[A^{(2)}]$ drops out.
+The product $zH=z\eta-L$ is polynomial even at $z=0$, so at
+positive helicity
+\begin{equation}\label{eq:vertex}
+ \varepsilon^a\varepsilon^b m_{ab}
+ =2\mathcal W(\varepsilon\cdot p)^2[2U_+(0)+V_+(0)]
+ =3\mathcal W(\varepsilon\cdot p)^2\beta .
+\end{equation}
+Real null three-point kinematics is collinear. Here the polynomial
+identity is continued to complex null momenta \cite{BC}.
+For an explicit nonzero contraction take
+$p=(1,0,0,1)$, $q=(1,1,-\ii,1)$ and
+$\varepsilon=(1,2,2\ii,-1)$. Choose spatial metric polarizations
+$\tfrac12(1,\ii,0)^{\otimes2}$ and
+$\tfrac12(0,1,\ii)^{\otimes2}$, respectively. They have
+$B=\ii E$, $\mathcal W=-1$ and $\varepsilon\cdot p=-2$.
+The conjugate choice gives the opposite chirality.
+For an action, \eqref{eq:vertex} is the correction to the
+three-graviton vertex up to external-state normalization.
+The proof for general equations uses only the projected source.
+
+The cubic coupling can arise in a low-energy theory. For
+example, integrating out a minimally coupled massive scalar
+at one loop generates a nonzero parity-even curvature-cubic
+vertex \cite[Eq.~(3.27)]{BKZ}. On free external legs the
+linearized Ricci tensor vanishes, so this vertex contributes
+to $\beta_{\rm e}$ in our basis. This matching statement
+concerns the local cubic term. Applying the selection test
+to an effective theory also requires \eqref{eq:law} and
+control of the omitted terms at the frequencies used.
+
+\partitle{Higher differential order}
+At any finite order the same pair classifies the source modulo
+these changes. For $d\le2$ the correction vanishes identically.
+Define $\beta$ by the first expression in \eqref{eq:beta} with
+$U_0=U_+(0)$ and $V_0=V_+(0)$. Absorb the $\xi$ term into
+the first two metric terms by replacing $a,b$ there by
+polynomials
+\[
+ a(z)=U_+(z)-\beta/2,\quad
+ b(z)=2[2U_+(z)+V_+(z)-3\beta/2]/z .
+\]
+The numerator vanishes at zero. Each power of $z$ is realized
+by a pair of contracted derivatives, one on each Weyl factor,
+with a minus sign. Substitution gives
+$U_+=\beta/2+a$, $V_+=\beta/2-2a+zb/2$.
+This is an equivalence of quadratic sources on free data. It
+does not identify the full nonlinear equations or preserve a
+prescribed off-shell derivative order.
+
+\subsection{Why two real standing-wave pairs suffice}
+
+\begin{proof}[Proof of Theorem~\ref{th:couplings}, continued]
+For a metric shift $k$ the linear Hamiltonian constraint uses
+only its spatial components,
+\[
+ DG_\eta[k]_{00}=\tfrac12(\partial_i\partial_j k_{ij}
+                                      -\Delta k_{ii}).
+\]
+On the initial ball the tidal tensor of $u$ occupies the $xy$
+entries and those of $v_\nu,w_\nu$ the $yz$ entries. Spatial
+derivatives preserve this orthogonality. Since
+$C\cdot C'=8(E:E'-B:B')$ and duality sends $(E,B)$ to $(B,-E)$,
+neither $g_{ij}C\cdot C[a]$ nor $T_{ij}[b+4\xi]$ in
+\eqref{eq:split} has a mixed term.
+
+The trace $T[\xi]$ also contracts time derivatives. At $t=0$,
+\[
+\begin{aligned}
+ \dot B[u]&=\tfrac12\omega^3\sin Z\,\mathrm{diag}(1,-1,0),\\
+ \dot B[v_\nu]&=-\dot E[w_\nu]
+       =\tfrac12\nu^3\sin U\,\mathrm{diag}(0,1,-1).
+\end{aligned}
+\]
+The remaining time derivatives of $E,B$ vanish there.
+Thus the polarized trace for the two pairs is $-2\omega^3\nu^3\sin Z\sin U$
+times $\operatorname{Re}\xi$ or $\operatorname{Im}\xi$,
+respectively. Applying $DG_\eta$ to $-gT[\xi]$ takes the
+spatial Laplacian of this trace. The resulting mixed
+$M_{00}[u,f_\nu]$ is $2(\omega^2+\nu^2)\omega^3\nu^3
+\sin Z\sin U$ times the same component.
+
+For the Weyl representative insert the fields into
+\eqref{eq:waveQ}. In $u+s v_\nu$ only $X_{\rm e}$ has a mixed
+term, and in $u+s w_\nu$ only $X_{\rm o}$. Its $xz$ and $zx$
+entries are $-6s\omega^2\nu^2\cos Z\cos U/4$.
+Using \eqref{eq:euler} and dividing the coefficient of $s$
+by two gives $M_{00}[u,f_\nu]=3\omega^3\nu^3\sin Z\sin U$
+times the corresponding component of $\beta$.
+In all self terms two spatial derivatives kill the constants,
+and the remaining second harmonics $\cos(2Z)$ or $\cos(2U)$
+are odd in the corresponding coordinate.
+
+By spherical symmetry,
+\begin{equation}\label{eq:filter}
+ \widehat N(\mathbf k)=\int_{B_R}N \exp(\ii\mathbf k\cdot\mathbf x)\,\dd^3x
+ =4\pi R^4\frac{j_2(|\mathbf k|R)}{(|\mathbf k|R)^2}.
+\end{equation}
+The weighted integral of $\sin Z\sin U$ is
+$\widehat N(\sqrt{\omega^2+\nu^2})/2$. Define
+$\beta_\nu=\beta+\tfrac23(\omega^2+\nu^2)\xi$.
+Since $\PP_R$ depends only on the initial magnetic field,
+\begin{equation}\label{eq:signals}
+\begin{aligned}
+ \mathcal G[u+s v_\nu]&=s\mathcal K_\nu\operatorname{Re}\beta_\nu,\\
+ \mathcal G[u+s w_\nu]&=s^2\PP_R[w_\nu]+s\mathcal K_\nu
+                    \operatorname{Im}\beta_\nu .
+\end{aligned}
+\end{equation}
+Both weights in \eqref{eq:tones} are positive since the
+spherical average $\sin(kr)/(kr)$ is positive for
+$kR\le\sqrt5$. The signed response is linear in its second
+argument. Hence \eqref{eq:two} follows from
+$(5\beta_\omega-2\beta_{2\omega})/3=\beta$.
+The two couplings vary independently even with all metric
+coefficients zero, so one real linear response cannot suffice.
+\end{proof}
+
+At equal frequencies $\mathcal K_\omega=
+\tfrac{3\pi}{2}\omega^4 R^2 j_2(\sqrt2\,\omega R)$.
+For $\omega R=1$, $\mathcal K_\omega/(\omega^4R^2)\simeq0.543397$.
+The same-frequency pairs alone measure
+$\beta_\omega=\beta+\tfrac43\omega^2 U_1$. Thus a pure
+change of metric can imitate a cubic interaction at one
+frequency. In the odd pair the free entropy has no mixed
+term by \eqref{eq:densities}, so the signed area difference
+alone suffices. For either superposition in \eqref{eq:tones}
+the gap at $s=0$ vanishes. Imposing $D_R\ge S_R$ for
+arbitrarily small $s$ of both signs forces its slope to
+vanish. Using both pairs then gives $\beta=0$.
+
+\sect{Recovering the source in a specified metric}\label{sec:converse}
+
+An oblique crossing provides two distinct arguments of each
+polynomial in \eqref{eq:coeff} at a single frequency. This
+separates the interaction from all six metric coefficients.
+
+Choose a standing wave $e_\alpha$ and a traveling wave
+$v_\delta$ with $\omega=1/R$.
+In transverse traceless gauge their spatial components are
+\begin{align}
+ e_\alpha&=\cos(\omega t)\operatorname{Re}
+       \big(\epsilon_p\exp[\ii(\mathbf p\cdot\mathbf x+\alpha)]\big),
+       \nonumber\\
+ v_\delta&=\operatorname{Re}
+       \big(\epsilon_q\exp[\ii(\mathbf q\cdot\mathbf x-\omega t+\delta)]\big),
+       \qquad |\mathbf p|=|\mathbf q|=\omega .
+ \label{eq:probes}
+\end{align}
+The complex polarizations $\epsilon_p,\epsilon_q$ are
+transverse and trace free.
+The crossing angle $\vartheta$ lies in $(0,\pi)$. Only the
+profiles on the diamond are prescribed (Appendix~\ref{app:packets}).
+Choose a unit normal $\mathbf y$ to the crossing plane and use
+\eqref{eq:circ} with $\epsilon_p=T_+(\mathbf p/\omega)$ and
+$\epsilon_q=T_\tau(\mathbf q/\omega)$. Set $\vartheta=60^\circ$, for
+example, and use every phase combination within each row,
+\begin{equation}\label{eq:eight}
+ \begin{array}{c|c|c|c}
+ \text{Helicity }\tau & \text{Phase }\alpha &
+ \text{Phase }\delta & \text{Responses}\\ \hline
+ + & 0,\ \pi/2 & 0,\ \pi/2 & 4\\
+ - & 0,\ \pi/2 & 0,\ \pi/2 & 4
+ \end{array}
+\end{equation}
+
+\begin{theorem}[One oblique crossing]\label{th:converse}
+Under the hypotheses of Section~\ref{sec:laws} with $n\le8$,
+the eight responses \eqref{eq:eight} at any angle
+with $0<|\cos\vartheta|<1$ determine the quadratic source on
+all free waves. The following conditions are equivalent.
+\begin{enumerate}
+ \setlength{\itemsep}{1pt}
+ \item $D_R\ge S_R$ for each of the eight pairs $e_\alpha+s v_\delta$
+ for all real $s$ in a neighborhood of zero.
+ \item All eight responses vanish, each evaluated at any one nonzero $s$.
+ \item Every free wave has the Einstein source
+ \begin{equation}\label{eq:source}
+ DG_\eta[h_2]=-\tfrac12D^2G_\eta[h,h].
+ \end{equation}
+\end{enumerate}
+For $d\le4$ the same conclusions hold with six responses,
+omitting $\tau=-$, $\alpha=\pi/2$. The counts eight and six
+are minimal among fixed real linear responses
+\eqref{eq:reading} in the respective classes.
+\end{theorem}
+
+Equation~\eqref{eq:source} leaves the homogeneous solution and
+gauge of $h_2$ free. The first condition is an inequality on
+amplitude families. The second uses signed values. The difference
+is essential for parity-odd interactions (Section~\ref{sec:parity}).
+
+\subsection{How the inequality forces a zero}
+
+The traveling wave $v$ uses one null line, so $M[v,v]=0$.
+In the circular standing wave $e$, pairs on different null lines
+either have opposite spatial momenta and the same frequency,
+or have identical spatial momenta and opposite frequencies.
+In the first case $p+q$ is purely temporal, so
+\eqref{eq:conserve} kills $m_{00}$. In the second the helicities
+differ. Thus $M_{00}[e,e]=0$ for every candidate equation.
+
+Since $B[e]=0$ at $t=0$, the positive form $\PP_R$ has no
+mixed term with $e$. Theorem~\ref{th:forward} now gives the
+parabola in Figure~\ref{fig:cross},
+\begin{equation}\label{eq:parabola}
+ \mathcal G[e+s v]=2s\,\mathcal I_R(e,v)+s^2\PP_R[v].
+\end{equation}
+Only the slope depends on the equation. Any nonzero slope makes
+the gap negative for arbitrarily small $s$ of the opposite sign.
+Thus condition 1 implies condition 2 in Theorem~\ref{th:converse}.
+Theorem~\ref{th:forward} gives the implication from 3 back to 1.
+
+The distinction matters for weak interactions. Write
+$P=\PP_R[v]>0$ and $I=\mathcal I_R(e,v)$. The minimum gap is
+$-I^2/P$ at $s=-I/P$. The signed response is linear in a weak
+correction, while the largest violation is quadratic in it.
+
+\subsection{Reading the two polynomials at one angle}
+
+For the two spatial signs $\sigma=\pm1$ of the standing wave put
+\[
+ x_\sigma=\omega^2(1-\sigma\cos\vartheta),\qquad
+ W_\sigma=\widehat N(\sigma\mathbf p+\mathbf q).
+\]
+Both weights are positive by \eqref{eq:filter}, since the spherical
+average $\sin(kr)/(kr)$ is positive for $kR\le2$.
+
+Denote a reading by $I_{\tau,\alpha,\delta}$ with the polarizations
+of \eqref{eq:eight}. Combine two real readings into
+\begin{align}
+ Z_{\tau,\alpha}
+ &=16\big(I_{\tau,\alpha,0}-\ii I_{\tau,\alpha,\pi/2}\big)
+   =\sum_{\sigma=\pm1}e^{\ii\sigma\alpha}W_\sigma L_{\tau,\sigma},
+ \label{eq:quadratures}\\
+ L_{+,\sigma}&=-x_\sigma^2 x_{-\sigma} V_+(-x_\sigma),\nonumber\\
+ L_{-,\sigma}&=x_{-\sigma}^2\big[4\omega^2 U_-(x_{-\sigma})
+                    +x_\sigma V_-(x_{-\sigma})\big].\nonumber
+\end{align}
+To verify the formula, the two $\delta$ phases isolate the
+traveling momentum $q=(\omega,\mathbf q)$. In the standing wave,
+the mode with spatial momentum $\sigma\mathbf p$ has polarization
+$T_\sigma(\mathbf p/\omega)$. Its frequency must be $\tau\omega$
+to match the traveling helicity. With
+$p=(\tau\omega,\sigma\mathbf p)$ we get
+$z=-\tau x_{\sigma\tau}$ and $\mathcal W=x_{\sigma\tau}^2$ by
+contracting the polarizations. Also $J_0^2=(1-\tau)^2\omega^2$
+and $zH_{00}=-z-2\tau\omega^2$. These give the two lines for
+$L_{\tau,\sigma}=m_{00}(p,q)$. The factors $1/4$ in
+\eqref{eq:mixzero}, $1/4$ per standing mode and $1/2$ per
+traveling mode combine with the conjugate term to give $1/16$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:converse}]
+For each helicity the two standing phases give
+\[
+ W_\sigma L_{\tau,\sigma}
+     =\tfrac12\big(Z_{\tau,0}-\ii\sigma Z_{\tau,\pi/2}\big).
+\]
+The positive helicity gives $V_+$ at two distinct points
+$-x_+$ and $-x_-$. Interpolate the affine function and
+conjugate to obtain $V_-$. Subtracting its contribution from
+the negative helicity gives $U_-$ at $x_-$ and $x_+$.
+This determines the second affine function. For $d\le4$,
+$U_-$ is constant, so $Z_{-,0}$ alone suffices. Its coefficient
+of $U_-$ is $4\omega^2\sum_\sigma W_\sigma x_{-\sigma}^2>0$.
+
+If the readings vanish then $m=0$, hence $M=0$ on all free
+waves by Appendix~\ref{app:packets}. Equation~\eqref{eq:residual}
+gives \eqref{eq:source}. Conversely, the four complex
+coefficients, or three when $d\le4$, vary independently by
+Appendix~\ref{app:symbol}. Fewer real linear functionals than
+the real dimension have a nontrivial common kernel.
+\end{proof}
+
+\partitle{The right angle revisited}
+When $x_+=x_-=\omega^2$, $V_1$ cancels in
+\begin{equation}\label{eq:quadraturebeta}
+ \beta+\tfrac43\omega^2 U_1
+ =\frac{\overline{Z_{-,0}}-Z_{+,0}}
+               {6\omega^6\widehat N(\sqrt2\,\omega)} .
+\end{equation}
+The $U_1$ term is the same as in \eqref{eq:signals}.
+Even for $U_1=0$ the right angle can miss a metric shift.
+For example, at frequency
+$\omega_*$, $U_+=-b_*/2$, $V_+(z)=b_*(1+z/\omega_*^2)$
+gives zero in \eqref{eq:quadratures} at $90^\circ$.
+It is a pure change of metric, visible at $60^\circ$
+whenever $b_*\ne0$.
+
+\partitle{Conditioning}
+Give the readings equal weight and use the real and imaginary
+parts of $(U_0,V_0,\omega^2 V_1,\omega^2 U_1)$, dropping the
+last coordinate for $d\le4$. The ratios of smallest to largest
+singular value of \eqref{eq:quadratures} at $\omega R=1$ are
+\[
+ \begin{array}{c|ccc}
+ &30^\circ&60^\circ&75^\circ\\ \hline
+ 8\text{ readings}&0.000815&0.0108&0.0165\\
+ 6\text{ readings}&0.00275&0.0271&0.0303
+ \end{array}
+\]
+At $90^\circ$ both real ranks fall to four. At all four angles
+\texttt{verify.py} also checks each matrix entry by evaluating
+\eqref{eq:split} on the Cartesian tidal fields.
+
+\partitle{Tolerance in the lower bound}
+For each tested pair, suppose $D_R\ge(1-\epsilon)S_R$ for
+all $s$, where $\epsilon\ge0$. Write $S_R[e,v]$ for the
+polarized form. By \eqref{eq:parabola} the exact condition is
+\begin{equation}\label{eq:tolerance}
+ \big|I+\epsilon\lp^2 S_R[e,v]\big|^2
+ \le \epsilon\lp^2 S_R[e]\big(P+\epsilon\lp^2 S_R[v]\big).
+\end{equation}
+At fixed radius and oblique angle the inverse above therefore
+bounds all recovered coefficients by $O(\sqrt\epsilon)$ as
+$\epsilon\downarrow0$. This scaling is sharp. Along any fixed
+nonzero correction, a coupling $c\sqrt\epsilon$ passes all the
+tests for sufficiently small $|c|$, since each $S_R[e]P>0$.
+Errors in signed responses instead propagate linearly.
+
+\partitle{Higher differential order}
+For a total cutoff $n\ge6$, let $X$ be the set of distinct $x_\pm$ from a
+nonempty set of tested angles. Using both phases of $\alpha,\delta$
+and both helicities in \eqref{eq:quadratures} recovers the source
+if $|X|\ge 1+\lfloor(n-6)/2\rfloor$. With only a per-factor
+bound $d\ge3$ the threshold is $d-2$. Interpolate $V_+$ on
+$-X$, then $U_-$ on $X$. An open interval of angles works
+without knowing either order. The counts are sharp for this
+geometry. Below the relevant threshold take
+$V_+(z)=b\prod_{x\in X}(1+z/x)$ for real $b\ne0$ and interpolate
+$U_+(x)=-(2\omega^2-x)V_+(x)/(4\omega^2)$ on $X$ by a real
+polynomial of degree at most $|X|-1$. All mixed responses
+vanish. A single traveling wave has $M=0$ and the circular
+standing wave has zero integrated $M_{00}$ by helicity and
+conservation. Thus these tests miss a nonzero source.
+
+\subsection{Fixed inequality tests and the parity obstruction}\label{sec:parity}
+
+A fixed test records only whether $D_R[h]\ge S_R[h]$ for one
+specified incident field $h$. Neither a signed difference nor
+a continuum of amplitudes counts as one such test. Here the
+target is to decide whether the parity-even part of $M$ vanishes,
+with the odd part unknown.
+
+\begin{proposition}[Minimal fixed tests]\label{prop:four}
+Under Section~\ref{sec:laws} with $n\le8$, five fixed tests
+are necessary and sufficient to detect every nonzero
+parity-even part of $M$. For $d\le4$ the number is four.
+If the indicated tests pass with $D_R\ge(1-\epsilon)S_R$,
+the even coefficients in that class are $O(\epsilon)$ at
+fixed $R$. In either class no finite list of fixed tests of
+$D_R\ge S_R$ detects every nonzero parity-odd correction.
+\end{proposition}
+
+\begin{proof}
+Use $\omega R=1$, $\vartheta=60^\circ$, and fix the first
+standing wave $e=e_{\pi/4}$ of \eqref{eq:probes} with
+polarization $T_+$. Replace the traveling wave by a standing
+wave $e'_{\tau,\delta}$ with direction $\mathbf q/\omega$,
+polarization $T_\tau$ and spatial phase $\delta$. The first
+four fields $h_j=e+s e'_{\tau,\delta}$ use
+\begin{equation}\label{eq:four}
+ \begin{array}{c|rrr}
+ j & \tau & \delta & s\\ \hline
+ 1 & + & -\pi/4 & +1\\
+ 2 & + &  \pi/4 & -1\\
+ 3 & - & -\pi/4 & -1\\
+ 4 & - &  \pi/4 & +1
+ \end{array}
+ \qquad
+ A=\begin{pmatrix}
+ 0&-6&3&0\\
+ 0&2&-3&0\\
+ -16&-2&-3&-24\\
+ 16&6&3&8
+ \end{pmatrix}.
+\end{equation}
+The fifth is a single preparation at the same crossing,
+\begin{equation}\label{eq:fifth}
+ h_5=e_{\pi/2}+e'_{-,-\pi/4}-e'_{+,-\pi/4}.
+\end{equation}
+
+\textit{The four independent directions.}
+In the first four fields both waves have $B=0$ at $t=0$,
+and each circular standing wave has $M_{00}[e,e]=0$. Hence
+$\mathcal G[h_j]=2s\,\mathcal I_R(e,e'_{\tau,\delta})$.
+The second wave is the average of $v_\delta$ and its time
+reflection. The first is time symmetric. Under time reflection
+the dual Weyl tensor changes sign relative to the Weyl tensor,
+so this average keeps just the real coefficients of
+\eqref{eq:coeff}. Equivalently, insert \eqref{eq:split} in
+\eqref{eq:mixzero} and use $B=0$.
+
+For an explicit check put
+$\mathbf c=\operatorname{Re}(U_0,V_0,\omega^2 V_1,\omega^2 U_1)^t$
+and
+$k_\sigma=x_\sigma/\omega^2$. The standing-wave response is
+$\tfrac1{16}\sum_\sigma W_\sigma
+\cos(\sigma\pi/4+\delta)\operatorname{Re}L_{\tau,\sigma}$
+by \eqref{eq:quadratures}. Only $\sigma=-4\delta/\pi$ survives.
+With $k_+=1/2$ and $k_-=3/2$, this gives
+\begin{equation}\label{eq:fourmap}
+ \frac{32\,\mathcal G[h_j]}
+ {\omega^6 W_\sigma k_{\sigma\tau}^{\,2}}
+ =(A\mathbf c)_j .
+\end{equation}
+All denominators are positive. The determinant of $A$ is
+$3072$. This gives independence, but the four inequalities
+alone miss nonzero even corrections. In common units,
+$\mathbf c=(2,-1,-1,-2)^t$ gives $A\mathbf c=(3,1,21,7)^t$.
+All four inequalities are then strict.
+
+\textit{Closing the inequalities.}
+In \eqref{eq:fifth} the two primed terms combine into a
+linearly polarized standing wave. Indeed, with
+$\mathbf r=\mathbf y\times(\mathbf q/\omega)$ their difference is
+\[
+ -(\mathbf r\otimes\mathbf y+\mathbf y\otimes\mathbf r)
+ \cos(\omega t)\cos(\mathbf q\cdot\mathbf x+\pi/4).
+\]
+This is a rotated copy of $u$ up to sign, so its integrated
+self term vanishes by the proof of Theorem~\ref{th:couplings}.
+The other self term vanishes by circular polarization.
+Thus only the mixed terms remain. For general $\alpha$ the
+cosine in the standing response is $\cos(\sigma\alpha+\delta)$.
+Since $\sqrt2\cos(\sigma\pi/2-\pi/4)=\sigma$, the two
+helicities in \eqref{eq:fifth} give the exact relation
+\begin{equation}\label{eq:fivebalance}
+ \boxed{\sqrt2\,\mathcal G[h_5]+\sum_{j=1}^4\mathcal G[h_j]=0 .}
+\end{equation}
+This holds for the actual gaps before the row normalization
+in \eqref{eq:fourmap}. Five nonnegative gaps must all vanish,
+so invertibility gives $\mathbf c=0$. Conversely all five
+gaps vanish when the even coefficients vanish.
+
+For $d\le4$ delete the last column of $A$. The four
+\emph{normalized} rows now sum to zero and the first three
+have determinant $-192$. The first four fields alone suffice.
+With tolerance, each tested gap is bounded below by
+$-\epsilon\lp^2S_R[h_j]$. In each class the positive linear
+relation gives an $O(\epsilon)$ upper bound as well. Inverting
+the independent rows proves the coefficient estimate.
+
+\textit{Minimality.}
+For purely even corrections each test has the form
+$\PP_R[h]+r_h\cdot\mathbf c\ge0$. With at most as many
+rows as unknowns, either there is a nonzero common null
+vector or the rows form an invertible square matrix.
+In the latter case solve $r_h\cdot\mathbf c=1$ in fixed units.
+Either choice passes all tests with $\mathbf c\ne0$.
+
+Finally take any finite list and turn on only $\beta_{\rm o}$.
+Fields with $\PP_R[h]>0$ pass for sufficiently small coupling
+by continuity. The others have $B=0$ on the initial ball,
+so $X_{\rm o}=0$ there by \eqref{eq:waveQ}. Their corrections
+vanish exactly. A common nonzero coupling therefore passes the
+whole list, although it changes \eqref{eq:signals}.
+\end{proof}
+
+\sect{What the sign of the area deficit determines}\label{sec:range}
+
+Can the stationary rim have more area than a flat sphere at the
+same volume? Allow both directions of travel on two nonparallel
+axes and let $\mathcal V_I$ be the real span of the traveling
+waves in \eqref{eq:probes} on those axes with frequencies in a nonempty open
+interval $I\subset(0,\infty)$. Each sum is finite, with no common
+bound on its length.
+
+\begin{theorem}[Two axes in an open band]\label{th:range}
+Assume \eqref{eq:law} and the extension hypothesis for the same
+class of local metric equations, now of any finite order. For
+any such axes and band, at fixed radius, the attainable ratios are
+\begin{equation}\label{eq:range}
+\begin{aligned}
+ &\left\{\frac{D_R[h]}{S_R[h]}\ \bigg|\ h\in\mathcal V_I,\ S_R[h]>0\right\}\\
+ &\quad=\begin{cases}
+ [1,4/3) & \text{for Einstein on all free waves},\\
+ \mathbb R & \text{otherwise}.
+ \end{cases}
+\end{aligned}
+\end{equation}
+In particular, $D_R\ge0$ on this span suffices to fix \eqref{eq:source}.
+So does any uniform upper or lower bound on $D_R/S_R$.
+\end{theorem}
+
+The implication from $D_R\ge0$ is classical. Relative entropy
+supplies a positive quadratic norm in the proof. Only the metric
+enters the hypothesis.
+
+\partitle{Why the band suffices}
+The proof in Appendix~\ref{app:cost} has two steps. First,
+superpositions from the band approximate waves of any frequency
+on a compact diamond, with all derivatives. Second, a one-sided
+bound forces the mixed source integral for two traveling waves
+to grow at most quadratically with frequency by Cauchy--Schwarz.
+A nonzero symbol grows at least as the sixth power, while the
+transform \eqref{eq:filter} suppresses only three powers along
+suitable sequences. Both time signs are needed to force both
+polynomials in \eqref{eq:polynomial} to vanish.
+
+\partitle{The cost of restricting the band}
+The same implication holds for finite-energy packets in arbitrarily
+narrow cones about the allowed rays. There is no uniform energy
+budget. To mimic a frequency outside a subinterval of the band,
+the construction \eqref{eq:band} uses a sum of absolute Fourier
+coefficients that grows exponentially with the number of terms.
+Rescaling preserves the ratio but can make the signal arbitrarily
+small. The proof gives no uniform control of measurement errors
+or of a truncated derivative expansion.
+
+\begin{proposition}[A fixed number of waves]\label{prop:finite}
+Fix $R$, an integer $m\ge1$ and a frequency ceiling $\Omega$.
+For sums of at most $m$ traveling plane waves of frequencies
+$0<\nu_j\le\Omega$, in arbitrary directions, the ratio is bounded
+for every candidate law in Theorem~\ref{th:range}. More precisely,
+if $M=gM_0$ with fixed $M_0$, there is a constant
+$c_*$ depending only on $R,m,\Omega,M_0$ such that
+\begin{equation}\label{eq:finite}
+ 1-c_*|g|\ \le\ \frac{D_R}{S_R}\ \le\ \frac43+c_*|g| ,
+ \qquad S_R>0 .
+\end{equation}
+\end{proposition}
+
+On two axes $n$ frequencies give at most $4n$ traveling modes
+after combining polarizations. Thus sufficiently weak corrections
+can keep $D_R$ nonnegative when the number of modes is fixed.
+Appendix~\ref{app:cost} proves the proposition.
+
+\partitle{A four-mode example}
+Take the even Weyl cubic, $g=\beta_{\rm e}/R^4$ and
+$\omega R=1$. For two axes $\mathbf n_j$ at $60^\circ$, put
+$\mathbf r_j=\mathbf y\times\mathbf n_j$ with $\mathbf y$ normal
+to the plane, and choose a nonzero amplitude $e_0$. Set
+\[
+ X=e_0\sum_{j=1}^2(\mathbf r_j\otimes\mathbf y+
+ \mathbf y\otimes\mathbf r_j)\sin(\mathbf n_j\cdot\mathbf x/R).
+\]
+For $(E,B)=(X,0)$ the ratio $D_R/S_R$ is approximately
+$1-4632.85\,g$. For $(0,X)$ it is $1.16399+4632.85\,g$.
+Either sign of $g$ can therefore give negative area deficit
+with four modes. Table~\ref{tab:finite} gives the thresholds
+and their dependence on the frequency set.
+
+\input{multipoles}
+
+\sect{Which geometric entropy selects which source?}\label{sec:matched}
+
+Hold the free graviton algebra fixed. For the curvature cubic
+$f$ in \eqref{eq:cubic} take the Wald representative of the
+Noether charge \cite{Iyer} and the generalized volume of
+Bueno et al.\ \cite[Eqs.~(24), (34)]{Bueno}. Their expansions
+in four dimensions are
+\begin{align}
+ S_f^{\rm W}
+  &=\frac{A_\lambda}{4\lp^2}
+     -\frac{\lambda^2}{2\lp^2}\oint_{\partial B_R}X_{nn}\,\dd A
+     +O(\lambda^3),\nonumber\\
+ W_f&=V_\lambda-\lambda^2\int_{B_R}\tr X\,\dd^3x+O(\lambda^3).
+ \label{eq:wald}
+\end{align}
+Indeed the binormal contraction of $P$ gives $4P_{0n0n}$,
+while $P^{0ij0}\delta_{ij}$ gives the negative spatial trace.
+The generalized-volume normalization uses
+$E_0=1/(32\pi\GN)$ in the notation of \cite{Bueno}.
+Both corrections begin at order two, leaving
+\eqref{eq:stationarity} unchanged. Set
+\[
+ D_R^f=[\lambda^2]\left(\frac{\pi R^2}{\lp^2}-S_f^{\rm W}\right)
+                 \quad\text{at } W_f=4\pi R^3/3 .
+\]
+
+\begin{theorem}[Matching at finite radius]\label{th:match}
+With the same free graviton algebra and for every $R$,
+\begin{equation}\label{eq:matched}
+ \boxed{\displaystyle
+ \lp^2(D_R^f-S_R)=\PP_R[h]+
+  \frac14\int_{B_R}N[\lambda^2](G+H_f)_{00}\,\dd^3x .}
+\end{equation}
+The two sharp bounds hold for $D_R^f$ on solutions of
+$G+H_f=O(\lambda^3)$. Under the hypotheses of
+Theorem~\ref{th:converse}, imposing its one-frequency lower
+bound with $D_R^f$ fixes $[\lambda^2](G+H_f)=0$ on the
+candidate solutions. For arbitrary order use the angle count
+of Section~\ref{sec:converse} with a common derivative bound. Equation~\eqref{eq:range} also
+holds with $D_R^f$ and $[\lambda^2](G+H_f)=0$ in place of
+$D_R$ and \eqref{eq:source}.
+\end{theorem}
+
+\begin{proof}
+At fixed $W_f$ the proper volume coefficient increases by
+$\int\tr X$. Since $\dd(A/4)/\dd V=1/(2R)$ at the flat ball,
+\begin{align}
+ \lp^2(D_R^f-D_R)
+ &=\tfrac12\oint_{\partial B_R}X_{nn}\,\dd A
+    -\frac1{2R}\int_{B_R}\tr X\,\dd^3x \nonumber\\
+ &=\tfrac12\int_{B_R}N\partial_i\partial_jX_{ij}\,\dd^3x .
+ \label{eq:twoibp}
+\end{align}
+The second line follows by two integrations by parts using
+$N|_{\partial B_R}=0$, $\partial_n N=-1$ and
+$\partial_i\partial_j N=-\delta_{ij}/R$.
+Equations~\eqref{eq:master} and \eqref{eq:euler} give
+\eqref{eq:matched}. In the converse replace $M$ by
+$-\tfrac12 D^2(F-G-H_f)_\eta$. The reference tensor is
+identically conserved and has the Einstein linearization.
+The arguments of Sections~\ref{sec:converse} and
+\ref{sec:range} then apply to this residual.
+\end{proof}
+
+\partitle{What the two measurements now determine}
+For the geometric prescription $f_\gamma$ in
+\eqref{eq:weylcubics} write
+$\mathcal G_\gamma[h]=\lp^2(D_R^{f_\gamma}-S_R)[h]$.
+Take any candidate source \eqref{eq:split} with $n\le8$.
+Since \eqref{eq:matched} replaces $M$ by $M-M_\gamma$,
+\eqref{eq:signals} holds with $\beta_\nu-\gamma$ in place of
+$\beta_\nu$. For the two superpositions in \eqref{eq:tones}
+the corresponding signed responses satisfy
+\begin{equation}\label{eq:mismatch}
+ \frac{2}{\mathcal K_\omega}
+ \left[\mathcal I_R^\gamma(u,v_*)+
+     \ii\mathcal I_R^\gamma(u,w_*)\right]=\beta-\gamma ,
+\end{equation}
+where $\mathcal I_R^\gamma$ uses $\mathcal G_\gamma$ in
+\eqref{eq:reading}. Only the difference can be inferred when
+the prescription is unknown. The lower bound for arbitrarily
+small $s$ of both signs forces $\beta=\gamma$. The oblique
+tests then determine whether the six metric coefficients
+also vanish in that prescription.
+
+\partitle{When the metric can vary}
+In \eqref{eq:split} the metric $\bar g=g-A(g)$ has the same
+linear field and quadratic correction $M_\beta$.
+Using the Wald and volume functionals for $f_\beta$ in $\bar g$
+restores both sharp bounds. The representative action supplies
+a matching prescription through this order. The original $F$
+may lack an action, and a matter coupling can fix the metric
+independently.
+
+\partitle{A check using a change of metric}
+For a pure Weyl cubic $X$ is trace free, so ordinary volume
+suffices at this order. The trace term matters for
+$f=\alpha\mathcal R C_{abcd}C^{abcd}$. On free data put
+$I=C^{(1)}_{abcd}C^{(1)abcd}$. Then
+$X_{ij}=-\alpha I\delta_{ij}/2$. Equations~\eqref{eq:wald}
+give precisely area in entropy units and proper volume in the
+metric $g'=(1+\alpha C_{abcd}C^{abcd})g$ through this order.
+For a uniform electric field of norm $e$ and $B=0$ we have
+$I=8e^2$ and $[\lambda^2](H_f)_{00}=0$. Holding ordinary volume
+fixed would produce a spurious shift $-8\pi\alpha R^2e^2$ in
+$\lp^2D_R^f$. The volume term cancels it.
+
+The rim need not be a Killing horizon. Equation~\eqref{eq:wald}
+is a choice of functionals there. A simultaneous ambiguity
+starting at second order with $\Delta W=2R\lp^2\Delta S$
+drops out by the same flat derivative
+\cite{JKM}, \cite[Eqs.~(43)--(45)]{Bueno}. This leaves open
+which prescription a microscopic theory supplies.
+
+\sect{What the comparison establishes}\label{sec:discussion}
+
+Einstein's linearized equation is an input. Given this free
+theory, two signed responses with the superpositions in
+\eqref{eq:tones} determine the cubic interaction. Eight at one
+oblique angle recover the full quadratic source through eight
+total derivatives in the specified metric. Neither conclusion
+requires the inequality $S_R\le D_R$.
+
+For selection we impose that inequality as an independent
+input. Five fixed tests detect all parity-even corrections
+through eight total derivatives. With at most four derivatives
+on each metric factor, six signed responses recover the
+source and four fixed tests suffice for the even sector.
+A magnetic component is needed to see the odd interaction,
+and its positive cost can conceal a weak coupling at every
+amplitude in a finite list.
+
+\partitle{Why saturation matters}
+For a local Maxwell displacement by a Weyl unitary, the
+relative entropy coefficient equals the modular energy change
+$2\pi\int N T_{00}\,\dd^3x/\hbar$ \cite[Eq.~(2.20)]{CHM}.
+With backreaction starting at this order, $Q_{00}=8\pi\GN T_{00}$
+gives the same area cost. Larger couplings also meet the lower
+bound. In the graviton test it is saturation on the standing
+wave that forces a definite mixed response.
+
+\partitle{Additional observables}
+If an enlarged system restricts to the same radiative states
+and all Einstein waves still obey $D_R\ge\widetilde S_R$, data
+processing implies
+$0\le\lp^2(\widetilde S_R-S_R)\le\PP_R[h]$.
+A duality-invariant quadratic difference on a domain closed
+under duality and time reflection must then vanish. Pure electric
+data are null by the bound, pure magnetic data by duality, and
+their sums by positivity.
+
+\partitle{Why the source test uses four dimensions}
+In four dimensions the Gauss--Bonnet density is topological.
+The first new local on-shell three-graviton structures in our
+setting arise at six derivatives from the two Weyl cubics.
+In $D\ge5$ Gauss--Bonnet can already contribute at four
+derivatives \cite[Secs.~3.2--3.5]{Camanho}.
+There is a separate dimensional change even in Einstein gravity.
+Tensor harmonics absent on $S^2$ allow $D_R/S_R$ to reach
+$4/(D+2)<1$ in $D\ge5$ even when $Q=0$
+\cite[Theorem~1]{Reconstruction}. Applying the same lower bound
+to all such waves would exclude Einstein gravity itself. A
+higher-dimensional selection test must account for this sector.
+
+\partitle{What remains open}
+A microscopic account must explain both the inequality and the
+geometric functional that enters it. Without a fixed prescription,
+\eqref{eq:mismatch} allows a change of interaction to be offset
+by a change of geometric entropy. The results here concern the
+first nonlinear source about Minkowski space. Quartic curvature
+terms can first enter the equation at third order in amplitude.
+That order also requires a prescription for the interacting
+state, the observables and the region.
+
+\partitle{Data and code}
+The wave profiles are specified analytically. No observational
+data are used. In the \texttt{Graviton-Dynamics} repository,
+\texttt{verify.py} checks the radial identities, response maps
+and static coefficients and recomputes Table~\ref{tab:finite}
+at two precisions. The Lean proofs check algebraic consequences
+of the reduced equations. The field theory and the analytic
+reductions are given in the paper.
+
+\edef\lastmain{\arabic{equation}}
+\appendix
+\counterwithout{equation}{section}
+\setcounter{equation}{\lastmain}
+\renewcommand{\theequation}{\arabic{equation}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\makeatletter\def\p@subsection{}\makeatother
+\sect{Relative entropy in one diamond}\label{sec:quantum}
+
+The graviton in a sphere has two towers of scalar modes starting
+at angular momentum two \cite[Sec.~5]{Benedetti}. The finite
+helicity decomposition and the construction from scalar fields
+are developed in \cite[Thm.~4.2 and Sec.~6]{LMPR} and
+\cite[Secs.~2.4--2.6]{MR}. Computing a relative entropy requires
+the map from a specified classical displacement to these modes.
+We derive it directly from the tidal fields.
+
+\subsection{Local tidal data}
+
+Use real orthonormal harmonics $Y_{\ell m}$ on the unit sphere.
+Write $\mathcal L=-\Delta_{S^2}$ and set
+\[
+ L=\ell(\ell+1),\qquad \Lambda=L(L-2),\qquad
+ \dr=r\partial_r .
+\]
+For $X=E,B$ define the scalar wave
+$\chi_X=x^ix^jX_{ij}=r^2X_{rr}$. Indeed $\Box X=0$ and the
+derivatives of $x^ix^j$ give only divergences and traces. Use
+\begin{equation}\label{eq:modes}
+ c=(\chi_E)_{\ell m},\qquad b=(\chi_B)_{\ell m}.
+\end{equation}
+Dots denote time derivatives and primes radial derivatives. We
+will also use the following sphere identities in the area calculation.
+
+For a transverse traceless spatial tensor $X$, write in a unit
+angular frame
+\[
+\begin{aligned}
+ &X_{rr}=s,\qquad X_{rA}=v_A,\\
+ &X_{AB}=w_{AB}-\tfrac12s\gamma_{AB},\qquad \tr_\gamma w=0 ,
+\end{aligned}
+\]
+where $\gamma$ is the unit sphere metric. With $D_A$ its connection,
+$\rot v=\epsilon^{AB}D_Av_B$ and
+$(\curl X)_{ij}=\epsilon_i{}^{kl}\partial_k X_{lj}$, one has
+\begin{equation}\label{eq:hodge}
+\begin{aligned}
+ \Div v&=-(\dr+3)s,\qquad \rot v=r(\curl X)_{rr},\\
+ \Div w&=-(\dr+3)v+\tfrac12 Ds .
+\end{aligned}
+\end{equation}
+These follow by taking the radial and tangential projections of
+the divergence and the radial projection of the curl. A smooth
+monopole would have $(\dr+3)s=0$. For a dipole $w=0$, so
+$(\dr+3)^2s=s$. Regularity sets both to zero, and similarly
+excludes the dipole curl of $v$.
+
+For $\ell\geq2$, use the gradient of $Y_{\ell m}$ and its rotation
+as vector harmonics, and their symmetrized trace-free derivatives
+as tensor harmonics. Their squared norms are $L$ and $\Lambda/2$,
+respectively, by integration by parts on the unit sphere. Thus
+the integrated norms in a given mode obey
+\begin{equation}\label{eq:norm}
+\begin{aligned}
+ \|v\|^2&=\frac{(\Div v)^2+(\rot v)^2}{L},\\
+ \|w\|^2&=\frac{2}{\Lambda}
+      \left[(\Div\Div w)^2+(\rot\Div w)^2\right].
+\end{aligned}
+\end{equation}
+Scalars on the right denote their harmonic coefficients.
+
+The free Bianchi equations give $\dot E=-\curl B$ and
+$\dot B=\curl E$. Hence $s$ for both fields supplies the
+divergences and curls of both $v$'s. Equation~\eqref{eq:hodge}
+then recovers $w$ by angular inversion. This is local in time
+and radius, which is sufficient for a centered double cone.
+A cutoff deleting $r<\epsilon$ can be removed in the one-particle
+norm. For a fixed smooth spacetime test the omitted part has
+on-shell Fourier transform bounded by
+$C_j\epsilon^3(1+|\mathbf k|)^{-j}$ for every $j$, by integrations
+in time. This controls the curvature derivatives as well.
+No independent boundary observables enter the reconstruction.
+
+\subsection{Vacuum normalization and the coherent shift}
+
+In spatial transverse traceless gauge the quadratic Einstein action is
+\[
+ I_2=\frac{1}{64\pi\GN}\int
+   \big(\dot h_{ij}\dot h_{ij}-\partial_kh_{ij}\partial_kh_{ij}\big)
+       \,\dd^4x .
+\]
+Thus the vacuum two-point function of $h$ has spectral measure
+$32\pi\lp^2 \Pi(\mathbf k)\,\dd\mu(k)$, with $\Pi(\mathbf k)$
+the orthogonal projector on the two transverse trace-free
+polarizations and $\dd\mu=\dd^3k/[(2\pi)^3\,2|\mathbf k|]$.
+For $E=-\ddot h/2$ the measure is
+$8\pi\lp^2|\mathbf k|^4\Pi(\mathbf k)\,\dd\mu$.
+In smearing $\chi_E$, multiplication by $x^ix^j$ differentiates
+the Fourier test twice in spatial momentum, at fixed $k^0$.
+The projection removes the radial trace and leaves
+$-|\mathbf k|^{-2}(D_A D_B\widehat f)^\TF$. The squared angular
+norm of this trace-free Hessian without the radial factor is
+$\Lambda/2$ on a normalized harmonic. Consequently
+\begin{equation}\label{eq:cov}
+\begin{aligned}
+ &\langle\chi_X(f)\chi_Y(g)\rangle_0\quad (X,Y\in\{E,B\})\\
+ &\quad=4\pi\lp^2\delta_{XY}
+   \int \overline{\widehat f}\,\mathcal L(\mathcal L-2)
+                           \widehat g\,\dd\mu .
+\end{aligned}
+\end{equation}
+A magnetic insertion rotates the transverse polarization. This
+preserves the norm and makes the mixed angular integral vanish
+by orthogonality of the two tensor harmonics.
+
+The two fields
+$\phi_X=[4\pi\GN\mathcal L(\mathcal L-2)]^{-1/2}\chi_X$
+on $\ell\geq2$ are therefore independent canonically normalized
+massless scalar fields with the lower modes removed. Equality of
+the Gaussian two-point forms includes their commutators.
+Angular multipliers preserve support in a centered diamond.
+Away from $r=0$, angular inversion and integration by parts
+in $t,r$ give both inclusions of the real one-particle spaces.
+The cutoff estimate gives equality after closure, hence equality
+of the generated von Neumann algebras. Coherent means transform
+by the same map.
+
+For a real scalar coherent mean $\phi$ in three spatial dimensions
+the vacuum relative entropy is \cite[Cor.~5.5--5.6]{LM}
+\begin{equation}\label{eq:scalar}
+ \frac{\pi}{\hbar}\int_{B_R}
+ \left[N\big(\dot\phi^2+|\nabla\phi|^2\big)+\frac{\phi^2}{R}\right]
+ \dd^3x .
+\end{equation}
+The formula applies by tensoring with the vacuum in the absent
+channels. The concentric ball respects the angular decomposition
+\cite{Huerta}. The last term in \eqref{eq:scalar} is essential.
+More generally, relative entropy of coherent shifts is a quadratic
+form on the displacement \cite{BCDV}.
+
+Write the result in two parts, according to which gravitational
+initial data they use. For each $(\ell,m)$ put
+\begin{align}
+ e_R&=N\left[(\dr c)^2+Lc^2+r^2\dot b^2\right]+r^2c^2/R ,
+ \nonumber\\
+ m_R&=N\left[(\dr b)^2+Lb^2+r^2\dot c^2\right]+r^2b^2/R .
+ \label{eq:densities}
+\end{align}
+The relative entropy in the diamond is therefore
+\begin{equation}\label{eq:fullS}
+ \lp^2 S_R=\sum_{\ell\geq2,m}\frac{1}{4\Lambda}
+                      \int_0^R(e_R+m_R)\,\dd r .
+\end{equation}
+All fields are evaluated at $t=0$. This is the vacuum modular
+energy quadratic form on the two scalar displacements. For a
+coherent unitary in the ball it equals the change of modular
+energy. Equation~\eqref{eq:fullS} also applies to waves extending
+outside the diamond. It uses no information about $h_2$.
+
+\subsection{Which boundary observables are allowed?}\label{sec:boundary}
+
+Write $\mathcal A$ for the free field-strength net in its vacuum
+representation. Double-cone Haag duality
+\cite[Sec.~4]{LMPR} gives $\mathcal A(\mathcal O_R')'=
+\mathcal A(\mathcal O_R)$, where the primes denote spacelike
+complement and operator commutant, respectively. Any algebra
+on that Hilbert space containing $\mathcal A(\mathcal O_R)$
+and commuting with the entire exterior must equal it.
+
+For compatible restrictions to algebras between the radii
+$R-\epsilon$ and $R+\epsilon$, monotonicity bounds the coefficient
+between $S_{R-\epsilon}$ and $S_{R+\epsilon}$. Both tend to
+$S_R$ by \eqref{eq:fullS} for smooth data. Independent boundary
+variables in a new representation require separate assumptions
+\cite{David,Colin} (Section~\ref{sec:discussion}).
+
+\sect{The area calculation}\label{sec:area}
+
+First use geodesic spheres \emph{intrinsic} to the chosen filling.
+Let $r$ be their proper radius, $A(r)$ their area, $V(\rho)$
+the enclosed volume at radius $\rho$, and $\sigma$ the trace-free
+part of their spatial second fundamental form. For a metric close
+enough to flat these polar coordinates are regular away from the
+center out to the prescribed finite radius. The Gauss and radial
+Riccati equations, integrated using Gauss--Bonnet, give
+\begin{equation}\label{eq:riccati}
+ \int_{S_r}{}^{(3)}\mathcal R\,\dd A
+   =8\pi-2A''(r)+\int_{S_r}(\tfrac12 H^2-|\sigma|^2)\,\dd A ,
+\end{equation}
+where ${}^{(3)}\mathcal R$ is the scalar curvature of the filling.
+We used the area variation $A'=\int H\,\dd A$ and the radial
+evolution $\displaystyle H'=-|\sigma|^2-H^2/2-{}^{(3)}\Ric_{rr}$.
+
+Complete the square about $H=2/r$ in \eqref{eq:riccati}. The
+cross and constant terms integrate on $S_r$ to $2(A/r)'$.
+Multiply by $N_\rho=(\rho^2-r^2)/(2\rho)$, integrate in $r$ and
+use $2G_{UU}={}^{(3)}\mathcal R+(\tr\kk)^2-|\kk|^2$. Two
+integrations by parts give the exact identity
+\begin{equation}\label{eq:exactarea}
+\begin{aligned}
+ &\frac14\int_{\Sigma_\rho}N_\rho G_{UU}\,\dd V
+  =\frac{\pi\rho^2}{3}-\frac{A(\rho)}4+\frac{V(\rho)}{2\rho}\\
+ &\quad+\frac18\int_{\Sigma_\rho} N_\rho
+  \left[\tfrac12(H-2/r)^2-|\sigma|^2\right.\\
+ &\hspace{33mm}\left.+(\tr\kk)^2-|\kk|^2\right]\dd V .
+\end{aligned}
+\end{equation}
+Its linearization is the fixed-volume ball constraint
+\cite{Jacobson,Bueno}. The squared terms are needed at finite
+radius even in vacuum.
+
+\subsection{The cost of keeping a geodesic rim}
+
+The first-order intrinsic Ricci tensor of the slice is $E$ by
+the Gauss equation and linear vacuum. Let
+$\theta=[\lambda]H$ and $\sigma_1=[\lambda]\sigma$ on the
+geodesic spheres. Linearizing the Riccati and Codazzi equations
+gives
+\begin{equation}\label{eq:rim}
+ (r^2\theta)'=-\chi_E,\qquad
+ (\Div\sigma_1)_A=r E_{rA}+\tfrac12 D_A\theta .
+\end{equation}
+Thus $\theta$ has no monopole or dipole. In particular at fixed
+$r$ the first-order area and volume changes vanish. At fixed
+$V(\rho)=4\pi R^3/3$ we have $\rho=R+O(\lambda^2)$ and
+$\pi\rho^2/3+V/(2\rho)=\pi R^2+O(\lambda^4)$. On a first-order
+maximal slice \eqref{eq:exactarea} therefore yields
+\begin{equation}\label{eq:geodesic}
+\begin{aligned}
+ &\lp^2 D_R^{\rm geo}
+   =\frac14\int_{B_R}N Q_{00}\,\dd^3x\\
+ &\quad+\frac18\int_{B_R}N\big(|\sigma_1|^2-\tfrac12\theta^2+|K|^2\big)
+           \,\dd^3x .
+\end{aligned}
+\end{equation}
+The background and first-order Einstein tensors vanish, so
+perturbing the normal, lapse or volume element cannot alter the
+$Q$ term.
+
+Now change the rim by a spatial normal displacement $\lambda f$.
+Its mean is zero by the volume constraint. In mode $(\ell,m)$
+the change in $[\lambda^2]A$ at fixed volume is
+\begin{equation}\label{eq:shape}
+ R^2\theta_{\ell m}(R)f_{\ell m}
+             +\tfrac12(L-2)f_{\ell m}^2 .
+\end{equation}
+The linear term is the perturbed mean curvature. The Hessian
+of $A-2V/R$ on a flat sphere is $-\Delta_{S^2}-2$ in unit-sphere
+measure. The dipole is a translation. For $\ell\geq2$, stationarity
+chooses $f_{\ell m}=-R^2\theta_{\ell m}(R)/(L-2)$, so
+\begin{equation}\label{eq:shapeplus}
+ \lp^2(D_R-D_R^{\rm geo})
+   =\sum_{\ell\geq2,m}\frac{R^4|\theta_{\ell m}(R)|^2}{8(L-2)} .
+\end{equation}
+
+\subsection{The intrinsic terms match exactly}
+
+Suppress harmonic labels and let $J(r)=\int_0^r c(s)\,\dd s$,
+so $\theta=-J/r^2$. Equations~\eqref{eq:hodge}--\eqref{eq:norm}
+and \eqref{eq:rim} give
+\[
+ \|\sigma_1\|^2=\frac{2}{\Lambda}
+   \left[\big(c'+c/r+L\theta/2\big)^2+\dot b^2\right].
+\]
+The term $\dot b$ comes from the angular curl of $r E_{rA}$.
+Subtracting the intrinsic part of \eqref{eq:fullS} now gives a
+total derivative and the scalar term from \eqref{eq:scalar},
+\begin{equation}\label{eq:electric}
+\begin{aligned}
+ &\frac{\Lambda}{2}Nr^2\big(\|\sigma_1\|^2-\tfrac12\theta^2\big)-e_R\\
+ &\quad=N\frac{\dd}{\dd r}
+       \left[rc^2-L\left(Jc+\frac{J^2}{2r}\right)\right]
+       -\frac{r^2}{R}c^2 .
+\end{aligned}
+\end{equation}
+Since $N'=-r/R$ and $N(R)=0$, the integral is $-LJ(R)^2/2$.
+Dividing by $4\Lambda$ gives precisely the negative of the
+summand in \eqref{eq:shapeplus}. This cancellation is the
+reason to vary the rim.
+
+\sect{The positive remainder and the sharp factors}\label{sec:gap}
+
+The remaining comparison is between $|K|^2$ in
+\eqref{eq:geodesic} and $m_R$ in \eqref{eq:densities}. We give
+the calculation for each real harmonic. Put
+\[
+\begin{aligned}
+ k&=(K_{rr})_{\ell m},& p&=(\dr+3)k,\\
+ z&=b/r,&q&=(\dr+2-\ell)k .
+\end{aligned}
+\]
+With our orientation $B=-\curl K$ and $\dot E=-\Delta K$.
+The latter follows by taking a curl and using the transverse
+traceless constraints. Applying $\Delta$ to $x^ix^jK_{ij}$
+then gives
+\begin{equation}\label{eq:krel}
+ \dot c=-\big[(\dr+2)p-Lk\big]=-(\dr+\ell+3)q.
+\end{equation}
+By \eqref{eq:hodge}, the divergence and curl of $K_{rA}$
+have coefficients $-p$ and $-z$. Equation~\eqref{eq:norm}
+therefore gives
+\begin{equation}\label{eq:knorm}
+\begin{aligned}
+ &\|K\|^2=\tfrac32 k^2+\frac{2}{L}(p^2+z^2)\\
+ &\quad+\frac{2}{\Lambda}
+     \left[\big((\dr+3)p-Lk/2\big)^2+\big((\dr+3)z\big)^2\right].
+\end{aligned}
+\end{equation}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:forward}]
+Substitution into the difference of the two radial integrands gives
+\begin{equation}\label{eq:magnetic}
+\begin{aligned}
+ &\frac{\Lambda}{2}Nr^2\|K\|^2-m_R\\
+ &\quad=Nr^2(\dr+3)
+     \left[p^2+Lkp+\tfrac L2 k^2+2z^2\right]-\frac{r^4}{R}z^2 .
+\end{aligned}
+\end{equation}
+Here $(\dr+3)$ differentiates the whole bracket. Use
+$\int_0^R Nr^2(\dr+3)u\,\dd r=\int_0^R(r^4/R)u\,\dd r$
+and complete the square with $q=p-(\ell+1)k$. The integral of
+\eqref{eq:magnetic} is
+\begin{equation}\label{eq:boundarysquare}
+ \frac1R\int_0^R r^4(q^2+z^2)\,\dd r
+        +\frac{(\ell+1)(\ell+2)}{2}R^4 k(R)^2 .
+\end{equation}
+The terms left after the square are
+$\tfrac12(\ell+1)(\ell+2)(\dr+5)k^2$ under the weight $r^4/R$.
+By \eqref{eq:stationarity}, $k(R)=0$. Combining
+\eqref{eq:geodesic}, \eqref{eq:shapeplus} and \eqref{eq:electric}
+proves the identity in \eqref{eq:master} with
+\begin{equation}\label{eq:positive}
+ \PP_R[h]=\sum_{\ell\geq2,m}\frac{1}{4\Lambda R}
+                         \int_0^R r^4(q^2+z^2)\,\dd r .
+\end{equation}
+Here $q=-r^{-\ell-3}\int_0^r s^{\ell+2}\dot c(s)\,\dd s$
+by \eqref{eq:krel} and regularity. Since $\dot E=-\curl B$, the
+remainder depends only on the initial magnetic field.
+
+If the remainder vanishes then $q=z=0$, so $k$ is proportional to
+$r^{\ell-2}$ and $k(R)=0$ implies $k=0$. Equation~\eqref{eq:knorm}
+gives $K=0$ and hence $B=0$. Conversely $B=0$ on the ball gives
+$z=\dot c=0$. By \eqref{eq:krel}, regularity forces $q=0$.
+
+For the other inequality expand \eqref{eq:densities} using
+$b=rz$ and \eqref{eq:krel}. The same integration by parts gives
+\begin{align}
+ \int_0^R m_R\,\dd r
+  &=\int_0^R Nr^2
+       \left[\big((\dr-\ell)q\big)^2+
+             \big((\dr+1-\ell)z\big)^2\right]\dd r \nonumber\\
+  &\quad+\frac1R\int_0^R r^4\big[(2\ell+3)q^2+(\ell+1)z^2\big]\,\dd r .
+ \label{eq:sharp}
+\end{align}
+Since $\ell\geq2$, the last line bounds three times the bulk
+term of \eqref{eq:boundarysquare}. Summing and using $e_R\geq0$
+yields $3\PP_R\leq\lp^2 S_R$. Equality requires $e_R=q=0$ and
+only allows $z\propto r$ at $\ell=2$. Hence $\chi_E=\dot\chi_B=0$,
+$\dot\chi_E=0$ and $\chi_B=r^2 B^0_{ij}n^in^j$ for a constant
+trace-free symmetric $B^0$. The reconstruction in
+Appendix~\ref{sec:quantum} gives exactly $E=0$, $B=B^0$.
+
+Time-symmetric waves attain the lower endpoint in vacuum.
+For the upper endpoint take zero spatial metric perturbation
+and, on a neighborhood of the ball,
+\begin{equation}\label{eq:saturator}
+ K_{ij}=\tfrac13(\epsilon_{iam}B^0_{jm}
+                       +\epsilon_{jam}B^0_{im})x^a
+\end{equation}
+with $B^0\ne0$. This is transverse traceless, has $K_{rr}=0$
+and gives $B=B^0$, $E=0$, hence equality in the upper bound.
+Appendix~\ref{app:packets} supplies compact data for any $R$.
+\end{proof}
+
+\partitle{Comparison with Houg}
+One can read both terms in \eqref{eq:positive} directly in
+\cite[Eq.~(1)]{Houg4}. Set $U=r^2 k$. Then
+$-\Delta_\ell U=\dot c$, where $\Delta_\ell$ is the radial
+Laplacian in this harmonic, and $U(R)=0$. Integrating by parts,
+\[
+\begin{aligned}
+ &\langle\dot c,(-\Delta_\ell)_{\rm D}^{-1}\dot c\rangle
+ =\int_0^R(r^2U'^2+LU^2)\,\dd r\\
+ &\quad=\int_0^R(rU'-\ell U)^2\,\dd r=\int_0^Rr^4q^2\,\dd r .
+\end{aligned}
+\]
+The inner product uses $r^2\dd r$ and the inverse is Dirichlet.
+The other term is $\int r^2 b^2\,\dd r$. Thus at $R=1$ the
+normalizations agree with $c_\ell=4/\Lambda$ in Houg's units of
+$1/(8\GN)$ with $\hbar=1$. The source integral in
+\eqref{eq:master} survives when the second-order Einstein
+equation is left open.
+
+\subsection{The stationary ball is a saddle}\label{sec:saddle}
+
+Compare any other first displacement with the stationary one
+in the same metric. Let $f$ be the difference of the spatial
+rim displacements and $\tau$ that of the temporal graphs.
+The volume constraint gives $\int f\,\dO=0$. Decompose
+$\tau=\mathsf H\psi+u$ into the harmonic extension of its rim
+value $\psi$ and a function $u$ vanishing on the rim. Then
+\begin{equation}\label{eq:saddle}
+\begin{aligned}
+ &\lp^2(D_{\rm trial}-D_R)\\
+ &\quad=\frac18\sum_{\ell\ge2,m}
+   \big[\ell(\ell-1)\psi_{\ell m}^2-(L-2)f_{\ell m}^2\big]\\
+ &\qquad-\frac1{4R}\int_{B_R}|\nabla u|^2\,\dd^3x .
+\end{aligned}
+\end{equation}
+Only the flat Hessian is needed since stationarity eliminates
+the terms linear in the differences. The quadratic coefficient
+of $A-2V/R$ for a flat graph is
+\[
+ \tfrac12\int_{S^2}(|Df|^2-2f^2-|D\psi|^2)\,\dO
+                +R^{-1}\int_{B_R}|\nabla\tau|^2\,\dd^3x .
+\]
+The two temporal terms come from the induced metrics on rim
+and filling. The Dirichlet integral splits orthogonally and
+$\int|\nabla\mathsf H\psi|^2=R\sum\ell \psi_{\ell m}^2$ by the
+normal derivative of $(r/R)^\ell$. Multiplication by $-1/4$
+gives \eqref{eq:saddle}.
+
+Thus $D_R=\inf_\psi\sup_{f,u}D_{\rm trial}$ at this order, uniquely
+up to translations and boosts. In particular a spatial error
+can hide area loss, and a harmonic time shift can create it
+even in flat spacetime. The graph $t=\lambda M_{ij}x^ix^j/2$
+for constant trace-free symmetric $M$ gives
+$\lp^2D_{\rm trial}=\pi R^4 M_{ij}M_{ij}/30$ with $S_R=0$.
+The lower bound refers specifically to the maximal slice in
+\eqref{eq:stationarity}. For a different family of slices with
+constant mean curvature, Houg reports an electric ratio near
+$0.96$ at $\ell=2$ \cite[Step~16]{Houg5}.
+
+\sect{Preparing the incident data}\label{app:packets}
+
+\partitle{Local plane profiles}
+On spatial Cauchy data define
+\[
+ T_{ij}=\delta_{ij}\Delta-\partial_i\partial_j,\qquad
+ \mathcal T_{ij}{}^{kl}=T_i{}^{(k}T_j{}^{l)}-\tfrac12 T_{ij}T^{kl}.
+\]
+Since $T^2=\Delta T$ and $\tr T=2\Delta$, $\mathcal T$ gives
+transverse traceless data. On such modes its symbol is
+$|\mathbf p|^4$. Divide each mode of both initial data by this
+factor, multiply by a smooth compact cutoff equal to one near
+$\overline B_R$, then apply $\mathcal T$. Finite propagation
+recovers the wave throughout the diamond. See also
+\cite[Sec.~2.2]{Beig} on shielding.
+
+For \eqref{eq:saturator} use $r^4 K/224$ as potential for
+$K=\dot h/2$. Indeed $\Delta^2(r^4K)=280K$, its double
+divergence vanishes, and the two single-divergence terms
+subtract $56K$. Apply the same cutoff as for a plane wave.
+
+\partitle{Extensions at second order}
+Only conservation of $T_{ab}=-D^2F_\eta[h,h]_{ab}/2$ on free
+solutions is needed. It follows for identically conserved $F$
+by expanding the divergence, and holds for the tensors constructed
+in Appendix~\ref{app:symbol} by \eqref{eq:conserve} and the jet
+argument below. For the trace reversal
+$v$ of $h_2$ solve $\Box v=-2T$, with
+$\Box=-\partial_t^2+\Delta$. At $t=0$ take
+\[
+\begin{aligned}
+ &v_{00}=U_0,\quad v_{0i}=v_{ij}=\dot v_{0a}=0,\quad
+ \dot v_{ij}=V_{ij},\\
+ &\Delta U_0=-2T_{00},\qquad\partial_i V_{ij}=2T_{0j}.
+\end{aligned}
+\]
+Solve the Poisson equation on a slightly larger ball and take
+$V$ diagonal by integration in each spatial coordinate. Then
+$c_b=\partial^a v_{ab}$ obeys $\Box c_b=0$ with vanishing
+Cauchy data. Hence $DG_\eta[h_2]=-\Box v/2=T$ on the diamond.
+This constructs the required perturbative extension without
+assuming an exact higher-derivative evolution.
+
+\partitle{From waves to arbitrary free jets}
+Curvature derivatives through order $m-2$ fix a metric jet of
+order $m\ge2$ modulo linearized gauge. If they vanish, the Taylor
+polynomial has zero linearized curvature. Integrating its closed
+Christoffel one-forms twice gives a gauge vector up to an affine
+adjustment for the constant metric variation.
+
+On a free solution the curvature is Weyl. In two-spinor notation
+$\partial^{AA'}\Psi_{ABCD}=0$ and its conjugate imply that
+$r$ derivatives of the Weyl spinor are separately symmetric
+in $r+4$ unprimed and $r$ primed indices
+\cite[Eqs.~(2.1)--(2.4)]{Anco}. On a circular wave with null
+momentum $\kappa_A\bar\kappa_{A'}$ these data are proportional
+to $\kappa^{\otimes(r+4)}\otimes\bar\kappa^{\otimes r}$, with
+the opposite chirality zero. This follows by taking polarization
+$\kappa_A\kappa_B\mu_{A'}\mu_{B'}$ with
+$\bar\kappa^{A'}\mu_{A'}=1$ and applying the two curvature
+derivatives. The conjugate polarization supplies the other
+chirality. At fixed polarization, scaling the momentum by $a$
+multiplies the order-$r$ datum by $a^{r+2}$. A Vandermonde
+matrix on $m-1$ distinct positive scales therefore isolates
+every derivative order. At each order a linear functional
+annihilating the displayed spinors gives a polynomial in
+$\kappa,\bar\kappa$ vanishing for all $\kappa$, hence has all
+coefficients zero. This proves the claimed span after taking
+real and imaginary parts.
+
+\sect{Classification of the quadratic source}\label{app:symbol}
+
+\smallskip\noindent\emph{One null line.}
+If $p,q$ are proportional, choose representatives in the same
+two-dimensional transverse plane. A Lorentz boost scaling both
+momenta by $a>0$ fixes both polarization tensors. Each slot
+contributes at least two powers of momentum. Indeed constant and
+affine metric perturbations are locally pure gauge, so their
+values and first derivatives are annihilated separately. Thus
+$m(ap,aq)=O(a^4)$ as $a\downarrow0$, while the Lorentz weights
+of a rank-two tensor lie between $-2$ and $2$. Covariance forces
+$m=0$.
+
+\smallskip\noindent\emph{Two null lines.}
+Label a circular polarization by its helicity relative to
+$\mathbf p/p^0$, including for $p^0<0$. Choose a frame in
+which the two null lines have opposite propagation directions.
+Axial rotations fix both momenta. If the helicities
+differ, the two weights add to $4$ or $-4$ about this axis.
+A rank-two tensor has no such component, so $m=0$. Reversing
+only the frequency of a spatial wave at fixed polarization
+reverses its helicity.
+
+\partitle{Equal helicities}
+For equal helicities the axial weight is zero. Since
+$K\cdot J=0$ and $K^2=-J^2\ne0$, rotational invariance,
+symmetry and \eqref{eq:conserve} give
+\begin{equation}\label{eq:twoforms}
+ m_{ab}=A_\parallel J_a J_b+A_\perp H_{ab},\qquad
+ A_\perp=\tfrac12 H^{ab}m_{ab}.
+\end{equation}
+Gauge invariance permits a common transverse frame. The two
+polarization vectors in it are opposite circular vectors with
+nonzero mutual contraction. Thus $\mathcal W\ne0$.
+
+\partitle{Derivative count}
+In the frame with opposite propagation directions, scale the
+momenta to $up,vq$ with fixed transverse polarizations.
+Every monomial $u^i v^j$ in $m_{ab}$ has $2\le i,j\le d$
+and $i+j\le n$. A boost
+along the axis sends $(u,v)$ to $(a u,v/a)$ for $a>0$, leaving
+the polarizations fixed. Thus $H^{ab}m_{ab}$ uses only $i=j$.
+The contraction with the two \emph{fixed} vectors $q^a q^b$
+has boost weight two, so uses only $i=j+2$. By
+\eqref{eq:twoforms} this contraction equals
+$u^2(p\cdot q)^2 A_\parallel(up,vq)$. Hence $A_\parallel$ has
+powers $(uv)^j$ for $2\le j\le d-2$.
+
+The term $i=j=2$ in $A_\perp$ vanishes. At total degree four
+gauge invariance reduces each slot to linearized curvature
+(Appendix~\ref{app:packets}). On free data these are Weyl tensors,
+of chiral types $(2,0)$ and $(0,2)$ in Lorentz spin notation.
+Equal chiralities have one spin zero in their product and
+opposite ones give $(2,2)$. Neither contains the trace-free
+symmetric tensor $(1,1)$. Only a multiple of $\eta_{ab}$ is
+possible, including with odd parity. Conservation holds separately
+at each total degree and kills that multiple for $p+q\ne0$.
+
+Now $\mathcal W$ scales as $(uv)^2$ and $z$ as $uv$.
+A coefficient of $z^j$ in either polynomial contributes total
+degree $6+2j$ under common rescaling. The largest degree on
+one factor is $4+j$ for $U_\chi$ and $3+j$ for $V_\chi$.
+This proves both bounds in \eqref{eq:polynomial}. The coefficients are universal since all
+ordered future null pairs of fixed inner product are related by
+proper orthochronous Lorentz transformations. Polynomiality in
+$u,v$ extends the formula to either time sign with representatives
+held fixed. Reversing the entire momentum preserves helicity.
+Reality gives $U_-=\overline{U_+}$ and $V_-=\overline{V_+}$
+on real $z$.
+
+\partitle{Which polynomials are allowed?}
+Every pair in \eqref{eq:polynomial} is realized under
+\eqref{eq:law} and the extension hypothesis. Indeed,
+$zH_{ab}=z\eta_{ab}-p_aq_b-q_ap_b$ is polynomial. Use two Weyl
+tensors in $\mathcal W$ for real coefficients and dualize one
+for imaginary coefficients, multiplying the symbol by $\ii\chi$.
+In the remaining polynomial replace $p,q$ by $-\ii\nabla$
+acting on the first and second Weyl factors respectively, and
+symmetrize in the factors. The derivative count is even, giving
+real metric tensors. Use the full metric for contractions.
+Derivative ordering changes only higher orders about flat space.
+The degree bounds give at most $n$ derivatives in total
+at quadratic order and at most $d$ on either metric factor.
+Subtract this tensor from $G$ to obtain $F$.
+Its quadratic correction is conserved on free data since
+$(p+q)\cdot J=0$ and $(p+q)^aH_{ab}=0$. This suffices for the
+extension in Appendix~\ref{app:packets}. We require neither an
+action nor conservation beyond the order tested for this
+realization.
+
+\sect{The range of the area ratio}\label{app:cost}
+
+\subsection{Arbitrary finite sums in an open band}
+\begin{proof}[Proof of Theorem~\ref{th:range}]
+On the finite sums $S_R$ is positive definite after identical
+modes are combined. Indeed, zero entropy implies zero $E,B$ on
+the initial ball by \eqref{eq:fullS} and angular reconstruction.
+The free evolution then gives zero curvature throughout the
+diamond. The distinct spacetime exponentials are independent there,
+and each nonzero-frequency polarization is determined by its
+electric curvature.
+
+\smallskip\noindent\emph{Local frequency range.}
+Suppose $\ell_{\rm P}^2(D_R-\kappa S_R)$ or its negative is
+nonnegative on $\mathcal V_I$ for some real $\kappa$.
+Choose $[\omega_0-\delta,\omega_0+\delta]\subset I$ with $\delta>0$.
+Write $u=\mathbf n\cdot\mathbf x-t$ along an allowed direction.
+For any $\Omega>0$ put $a=(\Omega-\omega_0)/\delta$. The
+superoscillating sequence \cite{CS} gives
+\begin{equation}\label{eq:band}
+ e^{\ii\omega_0u}
+ \left(\cos\frac{\delta u}{j}+\ii a\sin\frac{\delta u}{j}\right)^j
+ \longrightarrow e^{\ii\Omega u}.
+\end{equation}
+Its frequencies are $\omega_0+(2k/j-1)\delta$, $0\le k\le j$.
+For $|a|>1$ the absolute Fourier coefficients sum to $|a|^j$.
+The logarithmic expansion gives local uniform convergence for
+complex $u$, hence convergence of all derivatives. Multiply by a
+transverse polarization and take real parts.
+
+Both sides of the comparison are continuous under this local
+convergence. Use the harmonic expansion of Appendix~\ref{sec:quantum},
+with $L=\ell(\ell+1)$ and $\Lambda=L(L-2)$. Continuity of $S_R$
+follows from \eqref{eq:fullS}, Parseval and the bounded weights
+$1/\Lambda$ and $L/\Lambda$. For $\PP_R$ use
+\eqref{eq:master} on differences and Cauchy--Schwarz. Finally
+$Q=M[h,h]$ by \eqref{eq:residual}, a polynomial in a finite
+jet. Thus the same inequality holds for finite sums at arbitrary
+positive frequencies along these axes.
+
+\smallskip\noindent\emph{The cost of a traveling wave.}
+For a complex plane wave $T\exp(\ii\nu u)$ with transverse
+trace-free $T$, let $S_R^{\mathbb C}$ be the sum of $S_R$ for
+its real and imaginary parts. We claim
+\begin{equation}\label{eq:travel}
+ \lp^2 S_R^{\mathbb C}\leq
+ \frac{\pi\|T\|^2 R^2}{8}\left(\frac13+\frac{2(\nu R)^2}{15}\right).
+\end{equation}
+At $t=0$ we have $\chi_E=x^i x^j E_{ij}=-\tfrac12 T^{AB}D_A D_B
+e^{\ii\nu u}$, with derivatives in the propagation direction
+$\mathbf n$ on the unit sphere. The trace term drops out.
+The magnetic polarization is a rotation of the same norm.
+For the harmonic coefficients $c_{\ell m}$ of $\chi_E$, the
+plane-wave expansion with $x=\nu r$ gives
+\[
+\begin{aligned}
+ c_{\ell m}&=-2\pi\ii^\ell j_\ell(x) T^{AB}D_A D_B Y_{\ell m}(\mathbf n),\\
+ \sum_m |c_{\ell m}|^2
+   &=\frac{\pi}{4}\|T\|^2(2\ell+1)\Lambda\, j_\ell(x)^2 .
+\end{aligned}
+\]
+Indeed the sum of trace-free Hessian squares is isotropic on a
+two-dimensional polarization space, with integrated trace
+$(2\ell+1)\Lambda/2$. The same identity holds for the coefficients of $\chi_B$.
+Parseval on the plane wave and its spatial gradient gives
+\[
+ \sum_{\ell\ge0}(2\ell+1)j_\ell^2=1,\qquad
+ \sum_{\ell\ge0}(2\ell+1)(x^2 j_\ell'^2+L j_\ell^2)=x^2 .
+\]
+Using $\partial_t=-\ii\nu$ and adding the missing nonnegative
+scalar terms at $\ell=0,1$ after canceling $\Lambda$ bounds
+\eqref{eq:fullS} by $\pi\|T\|^2/8$ times
+$\int_0^R(2N\nu^2r^2+r^2/R)\,\dd r$. This proves \eqref{eq:travel}.
+
+\smallskip\noindent\emph{Growth of the mixed response.}
+For the integrated source on the ball write
+$C[h,v]=\tfrac14\int N M_{00}[h,v]\,\dd^3x$.
+For any single real traveling wave $h$, $C[h,h]=0$ by the
+argument for proportional momenta in Appendix~\ref{app:symbol}. Apply
+Cauchy--Schwarz to the assumed positive form
+$\pm((1-\kappa)\lp^2 S_R+\PP_R+C)$, then to $S_R$ and $\PP_R$
+separately. Each diagonal of the first form is at most
+$(|1-\kappa|+1/3)\lp^2 S_R$ on single waves. Thus
+\begin{equation}\label{eq:cauchy}
+ |C[h,v]|\leq 2(|1-\kappa|+1/3)\lp^2\sqrt{S_R[h] S_R[v]} .
+\end{equation}
+Take future null $p,q$ of equal energy along the two axes and
+scale both by $t>0$. At fixed amplitudes the right side is
+$O(t^2)$ as $t\to\infty$, uniformly in both phases. Writing $[C]_{\pm1,1}$ for its
+Fourier coefficients in the two phases gives
+\[
+ 16[C]_{\pm1,1}=\widehat N\big(t(\pm\mathbf p+\mathbf q)\big)\,
+ m_{00}(\pm tp,tq)=O(t^2).
+\]
+Conjugating one polarization still ranges over all choices.
+For each sign the spatial sum is nonzero. Since
+$j_2(x)=-\sin(x)/x+O(x^{-2})$, take $t$ with
+$tR|\pm\mathbf p+\mathbf q|=\pi/2+2\pi j$ for each sign separately.
+Then $|\widehat N|$ is of order $t^{-3}$ by \eqref{eq:filter}.
+A polynomial bounded by $O(t^5)$ on this sequence has degree
+at most five.
+
+By \eqref{eq:polynomial} every term contains at least six
+powers under common scaling, four from $\mathcal W$ and two
+from $J_aJ_b$ or $zH_{ab}$. Thus $m_{00}(\pm tp,tq)=0$ for
+all $t$. With equal helicities and both momenta future,
+$J_0=0$ and $H_{00}>0$. Varying $t$ gives $V_\chi=0$ on a
+negative half-line, hence identically. For the mixed time signs
+$J_0\ne0$, so $U_\chi=0$ as well. This works for both helicities.
+Appendix~\ref{app:packets} now gives the Einstein source on all waves.
+
+\smallskip\noindent\emph{The endpoints.}
+If the source differs, neither one-sided bound exists. Between
+any two different ratios the ratio varies continuously on the
+line segment joining the waves, since those waves are independent
+and $S_R$ is positive definite. This gives all of $\mathbb R$.
+For the Einstein source a standing wave gives $1$. A nonzero
+constant $B$ cannot be a finite sum of nonzero spatial Fourier
+modes on an open ball, so $4/3$ is excluded by
+Theorem~\ref{th:forward}. It is approached by approximating
+$T\sin(\nu t)\sin(\nu\mathbf n\cdot\mathbf x)/\nu^2$ via
+\eqref{eq:band} in both directions and then taking $\nu\downarrow0$.
+The limit is $h_{ij}=T_{ij}t\,\mathbf n\cdot\mathbf x$. Its initial data
+have $E=0$ and $B_{ij}=-\epsilon_i{}^{kl}n_kT_{lj}/2$, constant
+and nonzero for a real nonzero polarization. Continuity fills
+the interval.
+\end{proof}
+
+\partitle{Finite energy}
+Replace each plane mode by a smooth momentum bump of unit
+integral inside the band and a narrow open cone. Project the
+polarization to its transverse traceless part and add the
+conjugate. The resulting packets have finite energy and converge
+with all derivatives on the diamond as the bumps shrink. The
+continuity argument above transfers a uniform bound to
+$\mathcal V_I$.
+
+\subsection{Why a fixed number of modes gives a bounded ratio}
+\begin{proof}[Proof of Proposition~\ref{prop:finite}]
+Modes with nearby momenta can cancel, so amplitude
+normalization alone gives no control. Use the initial fields $Y=(E,B)$
+in coordinates $y^i=x^i/R$. In each coordinate separately,
+\[
+ \prod_{j=1}^m\left(\partial_{y^i}^2+R^2 k_{ji}^2\right)Y=0
+ \qquad (i=1,2,3),
+\]
+where $\mathbf k_j$ are the spatial wavevectors, padded with zeros.
+Normalize the nonzero array $\{\partial_y^\alpha Y(0):
+0\le\alpha_i<2m\}$ to unit norm. Each coordinate derivative of
+the corresponding array at $y$ is a linear combination of its
+entries by the displayed equations. The three companion
+matrices act on different indices and commute. Their exponentials
+depend continuously on the bounded wavevectors even at repeated
+roots. By compactness of the initial arrays and wavevectors,
+a subsequence converges with all derivatives on the closed ball.
+The limiting array still has unit norm.
+
+The constraints persist and the free Bianchi equations fix
+all time derivatives. Thus $S_R$ is continuous and strictly
+positive on this compact closure by angular reconstruction.
+The weighted source integral is bounded by the finite curvature
+jet description in Appendix~\ref{app:packets}. Now apply
+\eqref{eq:master}.
+\end{proof}
+
+\begin{table*}[t]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\small
+\begin{tabular*}{0.91\textwidth}{@{\extracolsep{\fill}}crrrrr@{}}
+\hline
+$n$ & Modes, at most & $c_n$ & $4/(3c_n)$ & $g_+$ & $g_-$\\
+\hline
+1 & 4  & $4\,632.85$       & $2.88\times10^{-4}$ & $2.1585\times10^{-4}$ & $2.5125\times10^{-4}$\\
+2 & 8  & $94\,149.29$      & $1.42\times10^{-5}$ & $1.0621\times10^{-5}$ & $1.1507\times10^{-5}$\\
+3 & 12 & $615\,253.58$     & $2.17\times10^{-6}$ & $1.6253\times10^{-6}$ & $1.7227\times10^{-6}$\\
+4 & 16 & $3\,121\,664.46$  & $4.28\times10^{-7}$ & $3.2034\times10^{-7}$ & $3.3237\times10^{-7}$\\
+\hline
+\end{tabular*}
+\caption{
+Sensitivity to an even Weyl cubic on two prescribed axes.
+Column four rounds the sufficient bounds upward. The last two
+columns estimate the onset magnitudes for the two signs.
+\label{tab:finite}}
+\end{table*}
+
+\sect{An example with a bounded frequency band}\label{app:numeric}
+
+For ordinary area and the even Weyl cubic put $g=\beta_{\rm e}/R^4$.
+Use both directions and polarizations on two axes at $60^\circ$.
+For $n=1$ take $\omega R=1$. For $n>1$ take $n$ equally spaced
+values in $[0.9,1.1]$ including both endpoints. This gives
+$4n$ traveling modes or $8n$ complex polarization amplitudes.
+
+Set $\mathsf S=\lp^2S_R$ and $\mathsf D_0=\mathsf S+\PP_R$.
+Equations \eqref{eq:master}, \eqref{eq:waveQ} and \eqref{eq:twoibp} give
+\begin{equation}\label{eq:forms}
+ \lp^2D_R=\mathsf D_0+g\,\mathsf C,\qquad
+ \mathsf C=3R^4\oint_{\partial B_R}
+                  [(E^2-B^2)^\TF]_{nn}\,\dd A .
+\end{equation}
+Here $nn$ denotes the normal component. Let
+$c_n=\max_{h\ne0}|\mathsf C[h]|/\mathsf S[h]$ and let
+$\lambda_{\min},\lambda_{\max}$ be the extreme generalized
+eigenvalues of $(\mathsf C,\mathsf D_0)$. Duality preserves
+the family and $\mathsf S$ and reverses $\mathsf C$. Thus
+$|g|>4/(3c_n)$ suffices for some field to have $D_R<0$ by
+$\mathsf D_0\le4\mathsf S/3$. The exact condition in this span is
+\begin{equation}\label{eq:threshold}
+ g>g_+=-1/\lambda_{\min}\qquad\text{or}\qquad
+ g<-g_-=-1/\lambda_{\max}.
+\end{equation}
+
+\partitle{Reproduction}
+Set $R=1$. Both travel directions allow independent initial
+$E$ and $B$. For each use the real and imaginary parts of
+$X=T\exp(\ii k\mathbf n\cdot\mathbf x)$, with $k=\omega R$,
+axis $\mathbf n$ and either linear polarization $T$. Then
+\[
+ (r^2 X_{rr})_{\ell m}
+ =-\frac{4\pi\ii^\ell}{k^2}j_\ell(kr)\,
+          T^{AB}D_A D_B Y_{\ell m}(\mathbf n).
+\]
+For $\dot B$ and $\dot E$ use $\curl E$ and $-\curl B$.
+Polarize \eqref{eq:fullS}, \eqref{eq:positive} and
+\eqref{eq:forms}. The angular sums follow by differentiating
+the Legendre addition formula in the two directions.
+For the surface term use
+$\int_{S^2}(\hat x_i\hat x_j)^\TF
+ \exp(\ii\mathbf k\cdot\hat{\mathbf x})\,\dO
+ =-4\pi j_2(|\mathbf k|)(\hat k_i\hat k_j)^\TF$
+with zero limit at the origin.
+
+For the radial integrals we expanded $j_\ell$ at zero and
+integrated the powers of $r$ analytically. In \eqref{eq:krel}
+a monomial $r^p$ in $\dot c$ contributes
+$-r^p/(\ell+p+3)$ to $q$. We separated sine and cosine,
+polarization, and parity under exchange of axes. Within each
+block, Cholesky reduction of the denominator preceded a real
+symmetric eigenvalue calculation. Increasing the multipole
+cutoff from 18 to 26, the number of radial series terms from
+17 to 24 and the working precision in the reduction from 60
+to 80 decimal digits left the displayed values unchanged.
+
+Large $c_n$ relies on cancellation of the leading tidal fields.
+For $n=4$ the entropy matrix in the extremizing block has
+condition number about $7\times10^{17}$ in the above basis
+with equal polarization norms. These thresholds apply to the
+specified span. The companion program constructs the angular
+products by differentiating the addition formula, uses power
+series for the Bessel functions and diagonalizes the reduced
+matrices by Jacobi rotations. It prints both precision runs.
+Minimal mode counts and experimental sensitivity
+remain separate questions.
+
+% All entries are inline. Disable the separate REVTeX notes database.
+\makeatletter
+\let\auto@bib@innerbib\@empty
+\auto@bib@empty
+\makeatother
+\begin{thebibliography}{99}
+\raggedright
+\rightskip=1.4em plus 1fil\relax
+\interlinepenalty=10000
+\bibitem{Jacobson}
+T.~Jacobson, \emph{Entanglement equilibrium and the Einstein equation},
+Phys.\ Rev.\ Lett.\ \textbf{116}, 201101 (2016).
+\arxiv{1505.04753}.
+
+\bibitem{Varadarajan}
+M.~Varadarajan, \emph{A note on entanglement entropy, coherent states
+and gravity}, Gen.\ Relativ.\ Gravit.\ \textbf{48}, 35 (2016).
+\arxiv{1602.00106}.
+
+\bibitem{Reconstruction}
+J.~Vorel, \emph{Reconstructing graviton relative entropy from
+the areas of spacelike balls}, Paper~II (2026),
+\texttt{Graviton-Reconstruction}.
+
+\bibitem{Houg4}
+A.~Houg, \emph{The second-order area charge of a flat ball generates
+no normal modular flow on the linearised-curvature algebra},
+\href{https://github.com/ni1ra/graviton-ladder/blob/8ff817a7efbaacd0d851654b6a0543ba96fffb31/paper/ladder_short.tex}{version 4, 16 November 2026}. Unrefereed manuscript.
+\href{https://github.com/ni1ra/graviton-ladder}{\texttt{github.com/ni1ra/graviton-ladder}}.
+
+\bibitem{JSS}
+T.~Jacobson, J.~M.~M.~Senovilla and A.~J.~Speranza,
+\emph{Area deficits and the Bel--Robinson tensor},
+Class.\ Quantum Grav.\ \textbf{35}, 085005 (2018).
+\href{https://doi.org/10.1088/1361-6382/ac23c5}{Corrigendum (2021)}.
+\arxiv{1710.07379v2}.
+
+\bibitem{Wang}
+J.~Wang, \emph{Geometry of small causal diamonds},
+Phys.\ Rev.\ D \textbf{100}, 064020 (2019).
+\arxiv{1904.01034}.
+
+\bibitem{Jensen}
+K.~Jensen, J.~Sorce and A.~J.~Speranza,
+\emph{Generalized entropy for general subregions in quantum gravity},
+JHEP \textbf{12} (2023) 020. \arxiv{2306.01837}.
+
+\bibitem{CDM}
+A.~Chakraborty, P.~K.~Das and M.~Mahato,
+\emph{Dynamical entropy and thermodynamics of causal diamonds}
+(2026). \arxiv{2610.22398}.
+
+\bibitem{HI}
+S.~Hollands and A.~Ishibashi, \emph{News versus information},
+Class.\ Quantum Grav.\ \textbf{36}, 195001 (2019).
+\arxiv{1904.00007}.
+
+\bibitem{Dorau}
+P.~Dorau and A.~Much, \emph{From quantum relative entropy to the
+semiclassical Einstein equations},
+\href{https://doi.org/10.1103/lmq8-nsty}{Phys.\ Rev.\ Lett.\ \textbf{136}, 091602 (2026)}. \arxiv{2510.24491}.
+
+\bibitem{BBKSS}
+S.~Banerjee, A.~Bhattacharyya, A.~Kaviraj, K.~Sen and A.~Sinha,
+\emph{Constraining gravity using entanglement in AdS/CFT},
+\href{https://doi.org/10.1007/JHEP05(2014)029}{JHEP \textbf{05} (2014) 029}.
+\arxiv{1401.5089}.
+
+\bibitem{BKS}
+S.~Banerjee, A.~Kaviraj and A.~Sinha,
+\emph{Nonlinear constraints on gravity from entanglement},
+\href{https://doi.org/10.1088/0264-9381/32/6/065006}{Class.\ Quantum Grav.\ \textbf{32}, 065006 (2015)}.
+\arxiv{1405.3743}.
+
+\bibitem{Faulkner}
+T.~Faulkner, F.~M.~Haehl, E.~Hijano, O.~Parrikar, C.~Rabideau and
+M.~Van Raamsdonk, \emph{Nonlinear gravity from entanglement in
+conformal field theories}, JHEP \textbf{08} (2017) 057.
+\arxiv{1705.03026}.
+
+\bibitem{Haehl}
+F.~M.~Haehl, E.~Hijano, O.~Parrikar and C.~Rabideau,
+\emph{Higher curvature gravity from entanglement in conformal field theories},
+Phys.\ Rev.\ Lett.\ \textbf{120}, 201602 (2018). \arxiv{1712.06620}.
+
+\bibitem{Alonso}
+A.~Alonso-Serrano and M.~Li\v{s}ka,
+\emph{Gravity from thermodynamics in vacuum: Lorentz invariance and
+the role of Bel--Robinson tensor},
+Class.\ Quantum Grav.\ \textbf{42}, 145009 (2025).
+\arxiv{2411.07856}.
+
+\bibitem{Boulanger}
+N.~Boulanger, T.~Damour, L.~Gualtieri and M.~Henneaux,
+\emph{Inconsistency of interacting, multi-graviton theories},
+Nucl.\ Phys.\ B \textbf{597}, 127--171 (2001). \arxiv{hep-th/0007220}.
+
+\bibitem{Salvio}
+A.~Salvio, \emph{Quadratic gravity},
+\href{https://doi.org/10.3389/fphy.2018.00077}{Front.\ Phys.\ \textbf{6}, 77 (2018)}.
+\arxiv{1804.09944}.
+
+\bibitem{Camanho}
+X.~O.~Camanho, J.~D.~Edelstein, J.~Maldacena and A.~Zhiboedov,
+\emph{Causality constraints on corrections to the graviton three-point
+coupling}, JHEP \textbf{02} (2016) 020. \arxiv{1407.5597}.
+
+\bibitem{Cano}
+P.~A.~Cano and A.~Ruip\'erez,
+\emph{Leading higher-derivative corrections to Kerr geometry},
+JHEP \textbf{05} (2019) 189. \arxiv{1901.01315}.
+\href{https://doi.org/10.1007/JHEP03(2020)187}{Erratum, JHEP \textbf{03} (2020) 187}.
+
+\bibitem{Padma}
+T.~Padmanabhan, \emph{Some aspects of field equations in generalised
+theories of gravity}, Phys.\ Rev.\ D \textbf{84}, 124041 (2011).
+\arxiv{1109.3846}.
+
+\bibitem{BC}
+P.~Benincasa and F.~Cachazo, \emph{Consistency conditions on the
+$S$-matrix of massless particles} (2007). \arxiv{0705.4305}.
+
+\bibitem{BKZ}
+Z.~Bern, D.~Kosmopoulos and A.~Zhiboedov,
+\emph{Gravitational effective field theory islands, low-spin
+dominance, and the four-graviton amplitude},
+\href{https://doi.org/10.1088/1751-8121/ac0e51}{J.\ Phys.\ A \textbf{54}, 344002 (2021)}.
+\arxiv{2103.12728}.
+
+\bibitem{Beig}
+R.~Beig and P.~T.~Chru\'sciel, \emph{Shielding linearised gravity},
+Phys.\ Rev.\ D \textbf{95}, 064063 (2017).
+\arxiv{1701.00486}.
+
+\bibitem{Iyer}
+V.~Iyer and R.~M.~Wald, \emph{Some properties of Noether charge
+and a proposal for dynamical black hole entropy},
+Phys.\ Rev.\ D \textbf{50}, 846 (1994). \arxiv{gr-qc/9403028}.
+
+\bibitem{Bueno}
+P.~Bueno, V.~S.~Min, A.~J.~Speranza and M.~R.~Visser,
+\emph{Entanglement equilibrium for higher order gravity},
+Phys.\ Rev.\ D \textbf{95}, 046003 (2017).
+\arxiv{1612.04374}.
+
+\bibitem{JKM}
+T.~Jacobson, G.~Kang and R.~C.~Myers, \emph{On black hole entropy},
+Phys.\ Rev.\ D \textbf{49}, 6587 (1994). \arxiv{gr-qc/9312023}.
+
+\bibitem{CHM}
+H.~Casini, M.~Huerta and R.~C.~Myers,
+\emph{Towards a derivation of holographic entanglement entropy},
+JHEP \textbf{05} (2011) 036. \arxiv{1102.0440}.
+
+\bibitem{Benedetti}
+V.~Benedetti and H.~Casini,
+\emph{Entanglement entropy of linearized gravitons in a sphere},
+Phys.\ Rev.\ D \textbf{101}, 045004 (2020).
+\arxiv{1908.01800}.
+
+\bibitem{LMPR}
+R.~Longo, V.~Morinelli, F.~Preta and K.-H.~Rehren,
+\emph{Split property for free massless finite helicity fields},
+Ann.\ Henri Poincar\'e \textbf{20}, 2555--2584 (2019).
+\arxiv{1806.04967}.
+
+\bibitem{MR}
+V.~Morinelli and K.-H.~Rehren,
+\emph{Spacelike deformations: Higher-helicity fields from scalar fields},
+Lett.\ Math.\ Phys.\ \textbf{110}, 2019--2038 (2020). \arxiv{1905.08714}.
+
+\bibitem{LM}
+R.~Longo and G.~Morsella, \emph{The massless modular Hamiltonian},
+Commun.\ Math.\ Phys.\ \textbf{400}, 1181--1201 (2023).
+\arxiv{2012.00565}.
+
+\bibitem{Huerta}
+M.~Huerta and G.~van der Velde,
+\emph{Modular Hamiltonian of the scalar field in the semi infinite line:
+dimensional reduction for spherically symmetric regions},
+JHEP \textbf{06} (2023) 097. \arxiv{2301.00294}.
+
+\bibitem{BCDV}
+H.~Bostelmann, D.~Cadamuro and S.~Del Vecchio,
+\emph{Relative entropy of coherent states on general CCR algebras},
+Commun.\ Math.\ Phys.\ \textbf{389}, 661--691 (2022).
+\arxiv{2012.14401}.
+
+\bibitem{David}
+J.~R.~David and J.~Mukherjee,
+\emph{Entanglement entropy of gravitational edge modes},
+JHEP \textbf{08} (2022) 065. \arxiv{2201.06043}.
+
+\bibitem{Colin}
+S.~Colin-Ellerin, G.~Lin and G.~Penington,
+\emph{Generalized entropy of gravitational fluctuations},
+JHEP \textbf{09} (2025) 091. \arxiv{2501.08308}.
+
+\bibitem{Houg5}
+A.~Houg, \emph{Entropy and area for gravitons in a ball: the ladder,
+and what happens when the slice tilts},
+\href{https://github.com/ni1ra/graviton-ladder/blob/68079e316e71997cbfa2ea3456c23055c15dbfc4/paper/ladder_york.tex}{version 5, 28 November 2026}. Unrefereed manuscript.
+\href{https://github.com/ni1ra/graviton-ladder}{\texttt{github.com/ni1ra/graviton-ladder}}.
+
+\bibitem{Anco}
+S.~C.~Anco and J.~Pohjanpelto, \emph{Conserved currents of massless
+fields of spin $s>0$}, Proc.\ R.\ Soc.\ Lond.\ A \textbf{459},
+1215--1240 (2003). \arxiv{math-ph/0202019}.
+
+\bibitem{CS}
+F.~Colombo, I.~Sabadini, D.~C.~Struppa and A.~Yger,
+\emph{Analyticity and supershift with irregular sampling},
+\href{https://doi.org/10.1007/s40627-024-00134-0}{Complex Anal.\ Synerg.\ \textbf{10}, 10 (2024)}.
+\end{thebibliography}
+\end{document}
