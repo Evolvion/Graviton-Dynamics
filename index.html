@@ -67,17 +67,26 @@ footer a{margin-right:10px}
  .head{gap:6px}.math{font-size:18px}
 }
 @media print{body{background:white}header,button,.actions,input{display:none}.lab{break-inside:avoid}section{break-before:auto}}
+
+.gd-proofs{max-width:920px;margin:26px 0}
+.gd-proofs h3{margin:28px 0 3px}
+.gd-proofs .gd-excerpt{display:inline-block;font-size:15px;margin-bottom:5px}
+.gd-proofs details{margin-top:11px;padding-top:11px}
+.gd-proofs summary{line-height:1.55}
+.gd-proofs summary code{font-size:.87em;margin-left:.4em;font-weight:400;overflow-wrap:anywhere}
+.gd-proofs pre{margin:15px 0 8px;padding:15px;background:#edf2ed;color:#17363b;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+.gd-proofs pre code{font:inherit}
 </style>
 
 <!-- Guide interface -->
-<link rel="stylesheet" href="guide/evolvion.css?v=e7ac2a60944e">
-<script defer src="guide/evolvion.js?v=e7ac2a60944e"></script>
+<link rel="stylesheet" href="guide/evolvion.css?v=701cf2d430f5">
+<script defer src="guide/evolvion.js?v=701cf2d430f5"></script>
 <!-- End guide interface -->
 </head>
 <body>
 <header>
  <div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#d2eae4" stroke="#006f69"/><path d="M1 22H39M11 38L29 2" stroke="#12394b" stroke-width="2"/><circle cx="19" cy="22" r="3" fill="#bd4923"/></svg>Graviton dynamics</div>
- <nav aria-label="Contents"><a href="#waves">Waves</a><a href="#static">Multipoles</a><a href="#table">Table I</a><a href="Graviton-Dynamics.pdf" class="button">Read PDF ↗</a></nav>
+ <nav aria-label="Contents"><a href="#waves">Waves</a><a href="#static">Multipoles</a><a href="#table">Table I</a><a href="letter.html">Read</a><a href="Graviton-Dynamics.pdf" class="button">PDF ↗</a></nav>
 </header>
 <main>
  <div class="hero">
@@ -87,7 +96,7 @@ footer a{margin-right:10px}
  </div>
  <noscript>Enable JavaScript for the two experiments. The PDF and Table I are available without it.</noscript>
  <section id="waves">
-  <div class="head"><h2>What changes when waves cross?</h2><a href="Graviton-Dynamics.pdf#page=6">Theorem 3 · p. 6 ↗</a></div>
+  <div class="head"><h2>What changes when waves cross?</h2><a href="letter.html#th-converse">Theorem 3 · p. 6 ↗</a></div>
   <p class="lead">Add a traveling wave of signed amplitude s to a standing wave. In units of the magnetic cost P, the gap is s² + 2js, with j = I / P. Reversing the second wave isolates the signed response I.</p>
   <div class="lab">
    <div class="figure"><svg id="curve" role="img" viewBox="0 0 432 290" aria-label="Gap as a function of amplitude"></svg>
@@ -103,16 +112,16 @@ footer a{margin-right:10px}
    </div>
   </div>
   <div class="notes">
-   <div><h3>Two signed responses</h3><p>At a right angle, preparing the second wave at two frequencies isolates the cubic Weyl couplings. The weights in <a href="Graviton-Dynamics.pdf#page=4">Eq. (14)</a> cancel the extra contribution of U₁. One frequency suffices if U₁ vanishes.</p></div>
+   <div><h3>Two signed responses</h3><p>At a right angle, preparing the second wave at two frequencies isolates the cubic Weyl couplings. The weights in <a href="letter.html#eq-tones">Eq. (14)</a> cancel the extra contribution of U₁. One frequency suffices if U₁ vanishes.</p></div>
    <div><h3>Eight signed responses</h3><p>At 60° eight readings recover the quadratic source through eight total derivatives. The smallest to largest singular value ratio is 0.0108. With at most four derivatives per metric factor, six readings suffice and the ratio is 0.0271. Both maps have rank four at 90°.</p></div>
   </div>
   <details><summary>Why a fifth inequality is needed</summary>
    <p>Each fixed test asks whether one preparation satisfies S ≤ D. Four tests suffice for the even sector with at most four derivatives per metric factor. Counting eight derivatives in total also admits a term with five on one factor and three on the other.</p>
-   <p>For one correction in this larger class the normalized gaps are 3, 1, 21 and 7. All four tests pass. A <a href="Graviton-Dynamics.pdf#page=8">fifth preparation</a> at the same frequency and angle has a gap equal to the negative sum of the first four unscaled gaps divided by √2. All five can pass together only if the even correction vanishes. Weak odd corrections can evade every test on a fixed finite list.</p>
+   <p>For one correction in this larger class the normalized gaps are 3, 1, 21 and 7. All four tests pass. A <a href="letter.html#eq-fifth">fifth preparation</a> at the same frequency and angle has a gap equal to the negative sum of the first four unscaled gaps divided by √2. All five can pass together only if the even correction vanishes. Weak odd corrections can evade every test on a fixed finite list.</p>
   </details>
  </section>
  <section id="static">
-  <div class="head"><h2>Which couplings pass every polarization test?</h2><a href="Graviton-Dynamics.pdf#page=9">Theorem 7 · p. 9 ↗</a></div>
+  <div class="head"><h2>Which couplings pass every polarization test?</h2><a href="letter.html#th-static">Theorem 7 · p. 9 ↗</a></div>
   <p class="lead">Keep the observer at rest. Change the prepared static multipole by rotating its electric and magnetic parts through the duality angle θ. A point inside the shaded disk, including its boundary, passes the selected inequality for every angle.</p>
   <div class="lab">
    <div class="figure">
@@ -141,11 +150,11 @@ footer a{margin-right:10px}
    <p>Write s = 1 / [2(ℓ + 1)]. The minimum is 1 + s − √((x − s)² + y²). Testing a lower ratio κ places the center at (s, 0) and gives the disk radius 1 + s − κ. The dashed vector shows the direction used in the projection of (x − s, y).</p>
    <p class="math">x + i y = 2A<sub>ℓ</sub>(V₀ − t<sub>ℓ</sub>V₁) / R⁴</p>
    <p>A<sub>ℓ</sub> = 4(ℓ − 2)(ℓ + 2)(2ℓ + 1)(2ℓ + 3) and t<sub>ℓ</sub> = (ℓ − 3)(2ℓ − 1) / R². At degree three the V₁ term vanishes. Degree four then separates V₁. Static measurements leave both U₀ and U₁ free.</p>
-   <p>The local angular scale ℓ/R does not bound the Fourier support of a compact preparation. The inverse fourth-power estimate in <a href="Graviton-Dynamics.pdf#page=10">Eq. (47)</a> requires independent control of higher derivatives before it can have a physical cutoff interpretation.</p>
+   <p>The local angular scale ℓ/R does not bound the Fourier support of a compact preparation. The inverse fourth-power estimate in <a href="letter.html#eq-staticlimit">Eq. (47)</a> requires independent control of higher derivatives before it can have a physical cutoff interpretation.</p>
   </details>
  </section>
  <section id="table">
-  <div class="head"><h2>How much can a finite band reveal?</h2><a href="Graviton-Dynamics.pdf#page=18">Table I · p. 18 ↗</a></div>
+  <div class="head"><h2>How much can a finite band reveal?</h2><a href="letter.html#tab-finite">Table I · p. 18 ↗</a></div>
   <p class="lead">For two axes 60° apart, the last two columns give the onset magnitudes for negative area deficit. A violation occurs for g &gt; g₊ or g &lt; −g₋, where g = β<sub>e</sub> / R⁴.</p>
   <div class="scroll"><table><thead><tr><th>Frequencies</th><th>Modes ≤</th><th>c<sub>n</sub></th><th>4 / (3c<sub>n</sub>)</th><th>g₊</th><th>g₋</th></tr></thead>
   <tbody>
@@ -155,6 +164,196 @@ footer a{margin-right:10px}
    <tr><td>4</td><td>16</td><td>3,121,664.46</td><td>4.28 × 10⁻⁷</td><td>3.2034 × 10⁻⁷</td><td>3.3237 × 10⁻⁷</td></tr>
   </tbody></table></div>
   <p class="note">The frequency set uses ωR = 1 for one frequency and equally spaced values from 0.9 to 1.1 otherwise. These traveling modes and a single static angular harmonic are different preparations. <a href="verify.py">Run the calculation</a> at both reported precisions with <code>python3 -B verify.py</code>.</p>
+ </section>
+ <section id="proof">
+  <div class="head"><h2>Which steps does Lean check?</h2><a href="lean/GravitonDynamics.lean">Lean source ↗</a></div>
+  <p class="lead">These 15 proofs check the algebra after the wave equations, geometric identities and harmonic reductions have been supplied. Open a result to inspect its hypotheses and proof. The <a href="verify.py">numerical checks</a> cover the finite bands separately.</p>
+  <div class="gd-proofs">
+   <h3>Entropy and the wave response</h3><a class="gd-excerpt" href="letter.html#th-forward">Read this part of the article →</a>
+   <details id="lean-comparison"><summary>Compare the area deficit with the entropy <code>comparison</code></summary><pre><code>theorem comparison (D S p : ℝ) (h : D = S + p) (hp : 0 ≤ p) (hu : 3*p ≤ S) :
+    S ≤ D ∧ D ≤ 4*S/3 := by
+  constructor &lt;;&gt; linarith</code></pre></details>
+   <details id="lean-twoFrequencies"><summary>Cancel the extra term by doubling the frequency <code>twoFrequencies</code></summary><pre><code>theorem twoFrequencies (beta t : ℝ) :
+    (5*(beta + 4*t/3) - 2*(beta + 10*t/3))/3 = beta := by ring</code></pre></details>
+   <h3>How many preparations suffice?</h3><a class="gd-excerpt" href="letter.html#sec-parity">Read this part of the article →</a>
+   <details id="lean-fourTests"><summary>Combine four inequalities when U₁ vanishes <code>fourTests</code></summary><pre><code>theorem fourTests (u v w : ℝ) :
+    (0 ≤ -6*v + 3*w ∧ 0 ≤ 2*v - 3*w ∧
+     0 ≤ -16*u - 2*v - 3*w ∧ 0 ≤ 16*u + 6*v + 3*w) ↔
+    (u = 0 ∧ v = 0 ∧ w = 0) := by
+  constructor
+  · rintro ⟨h₁, h₂, h₃, h₄⟩
+    exact ⟨by linarith, by linarith, by linarith⟩
+  · rintro ⟨rfl, rfl, rfl⟩
+    simp</code></pre></details>
+   <details id="lean-fiveTests"><summary>Add a fifth inequality for the larger class <code>fiveTests</code></summary><pre><code>theorem fiveTests (u v w t a b c d : ℝ)
+    (ha : 0 &lt; a) (hb : 0 &lt; b) (hc : 0 &lt; c) (hd : 0 &lt; d) :
+    let r₁ := -6*v + 3*w
+    let r₂ := 2*v - 3*w
+    let r₃ := -16*u - 2*v - 3*w - 24*t
+    let r₄ := 16*u + 6*v + 3*w + 8*t
+    (0 ≤ r₁ ∧ 0 ≤ r₂ ∧ 0 ≤ r₃ ∧ 0 ≤ r₄ ∧
+     0 ≤ -(a*r₁ + b*r₂ + c*r₃ + d*r₄)) ↔
+    (u = 0 ∧ v = 0 ∧ w = 0 ∧ t = 0) := by
+  intro r₁ r₂ r₃ r₄
+  constructor
+  · rintro ⟨h₁, h₂, h₃, h₄, h₅⟩
+    have q₁ := mul_nonneg ha.le h₁
+    have q₂ := mul_nonneg hb.le h₂
+    have q₃ := mul_nonneg hc.le h₃
+    have q₄ := mul_nonneg hd.le h₄
+    have e₁ : r₁ = 0 := (mul_eq_zero.mp (show a*r₁ = 0 by linarith)).resolve_left ha.ne'
+    have e₂ : r₂ = 0 := (mul_eq_zero.mp (show b*r₂ = 0 by linarith)).resolve_left hb.ne'
+    have e₃ : r₃ = 0 := (mul_eq_zero.mp (show c*r₃ = 0 by linarith)).resolve_left hc.ne'
+    have e₄ : r₄ = 0 := (mul_eq_zero.mp (show d*r₄ = 0 by linarith)).resolve_left hd.ne'
+    dsimp [r₁, r₂, r₃, r₄] at e₁ e₂ e₃ e₄
+    refine ⟨?_, ?_, ?_, ?_⟩ &lt;;&gt; linarith only [e₁, e₂, e₃, e₄]
+  · rintro ⟨rfl, rfl, rfl, rfl⟩
+    simp [r₁, r₂, r₃, r₄]</code></pre></details>
+   <details id="lean-fixedInsufficient"><summary>Find a nonzero vector that passes the fixed tests <code>fixedInsufficient</code></summary><pre><code>theorem fixedInsufficient (n : ℕ) (A : (Fin (n+1) → ℝ) →ₗ[ℝ] (Fin (n+1) → ℝ))
+    (p : Fin (n+1) → ℝ) (hp : ∀ i, 0 ≤ p i) :
+    ∃ c : Fin (n+1) → ℝ, c ≠ 0 ∧ ∀ i, 0 ≤ p i + A c i := by
+  by_cases h : Function.Injective A
+  · obtain ⟨c, hc⟩ := LinearMap.surjective_of_injective h (fun _ =&gt; 1)
+    refine ⟨c, ?_, ?_⟩
+    · intro hz
+      have hh := congrFun hc 0
+      simp [hz] at hh
+    · intro i
+      rw [hc]
+      exact add_nonneg (hp i) zero_le_one
+  · unfold Function.Injective at h
+    push Not at h
+    obtain ⟨a, b, hab, hne⟩ := h
+    refine ⟨a-b, sub_ne_zero.mpr hne, ?_⟩
+    intro i
+    simpa [map_sub, hab] using hp i</code></pre></details>
+   <details id="lean-threeInsufficient"><summary>Specialise to three rows <code>threeInsufficient</code></summary><pre><code>theorem threeInsufficient (A : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ))
+    (p : Fin 3 → ℝ) (hp : ∀ i, 0 ≤ p i) :
+    ∃ c : Fin 3 → ℝ, c ≠ 0 ∧ ∀ i, 0 ≤ p i + A c i :=
+  fixedInsufficient 2 A p hp</code></pre></details>
+   <details id="lean-fourInsufficient"><summary>Specialise to four rows <code>fourInsufficient</code></summary><pre><code>theorem fourInsufficient (A : (Fin 4 → ℝ) →ₗ[ℝ] (Fin 4 → ℝ))
+    (p : Fin 4 → ℝ) (hp : ∀ i, 0 ≤ p i) :
+    ∃ c : Fin 4 → ℝ, c ≠ 0 ∧ ∀ i, 0 ≤ p i + A c i :=
+  fixedInsufficient 3 A p hp</code></pre></details>
+   <details id="lean-finiteOdd"><summary>Check finite tests with an odd coupling <code>finiteOdd</code></summary><pre><code>theorem finiteOdd (rows : List (ℝ × ℝ))
+    (compatible : ∀ z ∈ rows, 0 ≤ z.1 ∧ (z.1 = 0 → z.2 = 0)) :
+    ∃ δ : ℝ, 0 &lt; δ ∧ ∀ g : ℝ, |g| &lt; δ → ∀ z ∈ rows, 0 ≤ z.1 + g*z.2 := by
+  induction rows with
+  | nil =&gt; exact ⟨1, zero_lt_one, by simp⟩
+  | cons z zs ih =&gt;
+    obtain ⟨δ, hd, rest⟩ := ih (fun w hw =&gt; compatible w (List.mem_cons_of_mem _ hw))
+    obtain ⟨hp, hz⟩ := compatible z List.mem_cons_self
+    by_cases h : z.1 = 0
+    · refine ⟨δ, hd, ?_⟩
+      intro g hg w hw
+      rcases List.mem_cons.mp hw with rfl | hw
+      · simp [h, hz h]
+      · exact rest g hg w hw
+    · have hpos := lt_of_le_of_ne hp (Ne.symm h)
+      have hd' : 0 &lt; |z.2| + 1 := by linarith [abs_nonneg z.2]
+      refine ⟨min δ (z.1/(|z.2|+1)), lt_min hd (div_pos hpos hd'), ?_⟩
+      intro g hg w hw
+      rcases List.mem_cons.mp hw with he | hw
+      · subst w
+        have hmul := (lt_div_iff₀ hd').mp (lt_min_iff.mp hg).2
+        have hneg := neg_le_abs (g*z.2)
+        rw [abs_mul] at hneg
+        linarith [abs_nonneg g]
+      · exact rest g (lt_min_iff.mp hg).1 w hw</code></pre></details>
+   <h3>What can signed responses recover?</h3><a class="gd-excerpt" href="letter.html#th-converse">Read this part of the article →</a>
+   <details id="lean-slopeZero"><summary>Force the signed response to vanish <code>slopeZero</code></summary><pre><code>theorem slopeZero (I p δ : ℝ) (hp : 0 ≤ p) (hd : 0 &lt; δ)
+    (test : ∀ t : ℝ, |t| &lt; δ → 0 ≤ 2*t*I + t^2*p) : I = 0 := by
+  let d := p + |I|/δ + 1
+  have ha := abs_nonneg I
+  have hq := div_nonneg ha hd.le
+  have hdp : p &lt; d := by unfold d; linarith
+  have hpos := lt_of_le_of_lt hp hdp
+  have hs : |I|/δ &lt; d := by unfold d; linarith
+  have ht : |(-I)/d| &lt; δ := by
+    rw [abs_div, abs_neg, abs_of_pos hpos, div_lt_iff₀ hpos, mul_comm]
+    exact (div_lt_iff₀ hd).mp hs
+  have h := test _ ht
+  field_simp at h
+  by_contra hn
+  have hsq := sq_pos_of_ne_zero hn
+  have hneg : p - 2*d &lt; 0 := by linarith
+  nlinarith [mul_neg_of_pos_of_neg hsq hneg]</code></pre></details>
+   <details id="lean-affinePair"><summary>Recover an affine function at two distinct samples <code>affinePair</code></summary><pre><code>theorem affinePair (v w x y a b : ℝ) (hxy : x ≠ y) (ha : a ≠ 0) (hb : b ≠ 0)
+    (hs : a*(v-x*w) + b*(v-y*w) = 0)
+    (hd : a*(v-x*w) - b*(v-y*w) = 0) : v = 0 ∧ w = 0 := by
+  have hx : v-x*w = 0 := (mul_eq_zero.mp (show a*(v-x*w) = 0 by linarith)).resolve_left ha
+  have hy : v-y*w = 0 := (mul_eq_zero.mp (show b*(v-y*w) = 0 by linarith)).resolve_left hb
+  have hw : w = 0 :=
+    (mul_eq_zero.mp (show (x-y)*w = 0 by linarith)).resolve_left (sub_ne_zero.mpr hxy)
+  subst w
+  simp at hx
+  exact ⟨hx, rfl⟩</code></pre></details>
+   <details id="lean-oblique"><summary>Combine six oblique readings <code>oblique</code></summary><pre><code>theorem oblique (u v w x y a b c e f : ℝ) (hxy : x ≠ y)
+    (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0)
+    (hs : a*(v-x*w) + b*(v-y*w) = 0)
+    (hd : a*(v-x*w) - b*(v-y*w) = 0)
+    (hl : c*u + e*v + f*w = 0) : u = 0 ∧ v = 0 ∧ w = 0 := by
+  obtain ⟨rfl, rfl⟩ := affinePair v w x y a b hxy ha hb hs hd
+  simp only [mul_zero, add_zero] at hl
+  exact ⟨(mul_eq_zero.mp hl).resolve_left hc, rfl, rfl⟩</code></pre></details>
+   <details id="lean-obliqueEight"><summary>Combine eight signed responses <code>obliqueEight</code></summary><pre><code>theorem obliqueEight (u v w t x y a b c d e f g h : ℝ) (hxy : x ≠ y)
+    (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0)
+    (vs : a*(v-x*w) + b*(v-y*w) = 0) (vd : a*(v-x*w) - b*(v-y*w) = 0)
+    (us : c*(u+x*t) + d*(u+y*t) + e*v + f*w = 0)
+    (ud : c*(u+x*t) - d*(u+y*t) + g*v + h*w = 0) :
+    u = 0 ∧ v = 0 ∧ w = 0 ∧ t = 0 := by
+  obtain ⟨rfl, rfl⟩ := affinePair v w x y a b hxy ha hb vs vd
+  simp only [mul_zero, add_zero] at us ud
+  obtain ⟨hu, ht⟩ := affinePair u (-t) x y c d hxy hc hd
+    (by simpa using us) (by simpa using ud)
+  exact ⟨hu, rfl, rfl, neg_eq_zero.mp ht⟩</code></pre></details>
+   <h3>Static multipoles</h3><a class="gd-excerpt" href="letter.html#th-static">Read this part of the article →</a>
+   <details id="lean-staticRatio"><summary>Reduce the ratio for a static multipole <code>staticRatio</code></summary><pre><code>def amp (l : ℝ) := 4*(l-2)*(l+2)*(2*l+1)*(2*l+3)
+noncomputable def entropy (l R : ℝ) := l*(l-1)*R^4 / (4*(l+2)*(2*l+3))
+def first (l : ℝ) := 2*l*(l-1)*(l-2)*(2*l+1)
+noncomputable def tilt (l R : ℝ) := (l-3)*(2*l-1)/R^2
+
+/-- Divide S and the two weighted Laplacian integrals by R^(2l-2).
+Here e and b are the projections of beta-4a and b at the same angle,
+and m is the magnetic fraction of the entropy. -/
+theorem staticRatio (l R m e b : ℝ) (hl : 2 ≤ l) (hr : 0 &lt; R) :
+    (entropy l R * (1 + m/(l+1)) +
+      (2*e*first l - b*(2*tilt l R*first l))/4) / entropy l R =
+      1 + m/(l+1) + amp l*(e-tilt l R*b)/R^4 := by
+  have hl0 : 0 &lt; l := by linarith
+  have hl1 : 0 &lt; l-1 := by linarith
+  unfold entropy first amp
+  field_simp
+  ring</code></pre></details>
+   <details id="lean-disk"><summary>Test the allowed disk of couplings <code>disk</code></summary><pre><code>theorem disk (a b r : ℝ) (hr : 0 ≤ r) :
+    (∀ u v : ℝ, u^2 + v^2 = 1 → 0 ≤ r + a*u + b*v) ↔
+    a^2 + b^2 ≤ r^2 := by
+  constructor
+  · intro test
+    by_contra! h
+    let d := Real.sqrt (a^2 + b^2)
+    have hpos : 0 &lt; a^2 + b^2 := lt_of_le_of_lt (sq_nonneg r) h
+    have hd : 0 &lt; d := Real.sqrt_pos.2 hpos
+    have he : d^2 = a^2 + b^2 := Real.sq_sqrt hpos.le
+    have hc : (-a/d)^2 + (-b/d)^2 = 1 := by
+      field_simp
+      nlinarith
+    have hm := test _ _ hc
+    field_simp at hm
+    have hrd : r &lt; d := by nlinarith
+    nlinarith [mul_lt_mul_of_pos_right hrd hd]
+  · intro h u v hu
+    have identity : (a*u+b*v)^2+(a*v-b*u)^2 = a^2+b^2 := by
+      calc
+        _ = (a^2+b^2)*(u^2+v^2) := by ring
+        _ = _ := by rw [hu, mul_one]
+    nlinarith [sq_nonneg (a*v-b*u)]</code></pre></details>
+   <details id="lean-staticInversion"><summary>Separate the coefficients at degrees three and four <code>staticInversion</code></summary><pre><code>theorem staticInversion (v w R : ℝ) (hr : 0 &lt; R) :
+    let f := fun l =&gt; 2*(v-tilt l R*w)
+    f 3 / 2 = v ∧ R^2*(f 3-f 4)/14 = w := by
+  dsimp [tilt]
+  constructor &lt;;&gt; field_simp &lt;;&gt; ring</code></pre></details>
+  </div>
  </section>
  <section id="scope">
   <div class="head"><h2>Which quantity is unknown?</h2><a href="README.md">Scope of the two papers ↗</a></div>
